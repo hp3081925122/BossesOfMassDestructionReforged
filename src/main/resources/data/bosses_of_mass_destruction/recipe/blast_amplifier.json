@@ -1,0 +1,17 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "building",
+    "key":  {
+                "C":  "minecraft:obsidian",
+                "E":  "bosses_of_mass_destruction:blazing_eye",
+                "H":  "bosses_of_mass_destruction:obsidian_heart"
+            },
+    "pattern":  [
+                    "CCC",
+                    "CEC",
+                    "CHC"
+                ],
+    "result":  {
+                   "id":  "bosses_of_mass_destruction:monolith_block"
+               }
+}

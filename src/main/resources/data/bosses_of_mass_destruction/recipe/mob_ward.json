@@ -1,0 +1,17 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "building",
+    "key":  {
+                "C":  "minecraft:obsidian",
+                "A":  "bosses_of_mass_destruction:ancient_anima",
+                "H":  "bosses_of_mass_destruction:obsidian_heart"
+            },
+    "pattern":  [
+                    "A",
+                    "H",
+                    "C"
+                ],
+    "result":  {
+                   "id":  "bosses_of_mass_destruction:mob_ward"
+               }
+}

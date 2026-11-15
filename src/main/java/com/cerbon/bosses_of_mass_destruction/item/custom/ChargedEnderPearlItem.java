@@ -1,0 +1,63 @@
+package com.cerbon.bosses_of_mass_destruction.item.custom;
+
+import java.util.function.Consumer;
+
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import net.minecraft.world.InteractionResult;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+public class ChargedEnderPearlItem extends Item {
+
+    public ChargedEnderPearlItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public @NotNull InteractionResult use(@NotNull Level level, Player player, @NotNull InteractionHand usedHand) {
+        ItemStack itemStack = player.getItemInHand(usedHand);
+        level.playSound(
+                null,
+                player.getX(),
+                player.getY(),
+                player.getZ(),
+                SoundEvents.ENDER_PEARL_THROW,
+                SoundSource.NEUTRAL,
+                0.5f,
+                0.4f / (level.getRandom().nextFloat() * 0.4f + 0.8f)
+        );
+
+        int itemCooldown = 180;
+        player.getCooldowns().addCooldown(itemStack, itemCooldown);
+
+        if (!level.isClientSide()){
+            ThrowableItemProjectile projectile = new ChargedEnderPearlEntity(level, player);
+            projectile.setItem(itemStack);
+            projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 1.5f, 1.0f);
+            level.addFreshEntity(projectile);
+        }
+        player.awardStat(Stats.ITEM_USED.get(this));
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull TooltipDisplay display, @NotNull Consumer<Component> tooltipAdder, @NotNull TooltipFlag tooltipFlag) {
+        tooltipAdder.accept(Component.translatable("item.bosses_of_mass_destruction.charged_ender_pearl.tooltip").withStyle(ChatFormatting.DARK_GRAY));
+        tooltipAdder.accept(Component.translatable("item.bosses_of_mass_destruction.charged_ender_pearl.tooltip2").withStyle(ChatFormatting.DARK_GRAY));
+        super.appendHoverText(stack, context, display, tooltipAdder, tooltipFlag);
+    }
+}

@@ -1,0 +1,18 @@
+package com.cerbon.bosses_of_mass_destruction.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.world.entity.Entity;
+
+public interface IRenderer<T extends Entity> {
+    void render(
+            T entity,
+            float yaw,
+            float partialTicks,
+            PoseStack poseStack,
+            SubmitNodeCollector renderTasks,
+            int light,
+            CameraRenderState cameraState
+    );
+}

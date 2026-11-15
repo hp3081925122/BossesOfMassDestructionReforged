@@ -1,0 +1,11 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        "minecraft:lily_of_the_valley",
+                        "minecraft:amethyst_shard"
+                    ],
+    "result":  {
+                   "id":  "bosses_of_mass_destruction:void_lily"
+               }
+}

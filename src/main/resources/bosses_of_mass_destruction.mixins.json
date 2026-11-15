@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cerbon.bosses_of_mass_destruction.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "EnderEyeUseMixin",
+    "ExplosionMixin",
+    "IceBlockMixin",
+    "LivingEntityMixin",
+    "NaturalSpawnerMixin",
+    "multipart_entities.AABBMixin",
+    "multipart_entities.EntityMixin",
+    "multipart_entities.InvokerArrayVoxelShape",
+    "multipart_entities.ProjectileMixin",
+    "multipart_entities.ShapesMixin",
+    "multipart_entities.VoxelShapeMixin"
+  ],
+  "client": [
+    "BossHealthOverlayMixin",
+    "multipart_entities.client.EntityHitboxDebugRendererMixin",
+    "multipart_entities.client.MultiplayerGameModeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

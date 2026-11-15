@@ -1,0 +1,18 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "building",
+    "key":  {
+                "C":  "minecraft:obsidian",
+                "A":  "bosses_of_mass_destruction:ancient_anima",
+                "H":  "bosses_of_mass_destruction:blazing_eye",
+                "G":  "minecraft:gold_ingot"
+            },
+    "pattern":  [
+                    " A ",
+                    "GHG",
+                    "CCC"
+                ],
+    "result":  {
+                   "id":  "bosses_of_mass_destruction:levitation_block"
+               }
+}

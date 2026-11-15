@@ -1,0 +1,20 @@
+package com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.registry;
+
+import com.google.common.collect.ImmutableList;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class RegistryEntries<T> {
+    private final List<RegistryEntry<T>> entries = new ArrayList<>();
+
+    @SuppressWarnings("unchecked")
+    public <I extends T> RegistryEntry<I> add(RegistryEntry<I> entry) {
+        entries.add((RegistryEntry<T>) entry);
+        return entry;
+    }
+
+    public List<RegistryEntry<T>> getEntries() {
+        return ImmutableList.copyOf(entries);
+    }
+}

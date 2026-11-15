@@ -1,0 +1,15 @@
+package com.cerbon.bosses_of_mass_destruction.util;
+
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animation.object.PlayState;
+
+public class AnimationUtils {
+    public static <T extends GeoAnimatable> AnimationController.AnimationStateHandler<T> createIdlePredicate(String animationName) {
+        return animationState -> {
+            animationState.controller().setAnimation(RawAnimation.begin().thenLoop(animationName));
+            return PlayState.CONTINUE;
+        };
+    }
+}
