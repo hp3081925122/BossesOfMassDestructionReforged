@@ -19,6 +19,13 @@ public class BMDConfig {
     private static final ModConfigSpec.IntValue LICH_EXPERIENCE_DROP;
     private static final ModConfigSpec.DoubleValue LICH_IDLE_HEALING_PER_TICK;
     private static final ModConfigSpec.DoubleValue LICH_HEALTH;
+    private static final ModConfigSpec.DoubleValue LICH_MIN_ATTACK_DISTANCE;
+    private static final ModConfigSpec.DoubleValue LICH_MAX_ATTACK_DISTANCE;
+    private static final ModConfigSpec.DoubleValue LICH_MAX_HEIGHT_ABOVE_TARGET;
+    private static final ModConfigSpec.DoubleValue LICH_MIN_TELEPORT_DISTANCE;
+    private static final ModConfigSpec.DoubleValue LICH_MAX_TELEPORT_DISTANCE;
+    private static final ModConfigSpec.DoubleValue LICH_CLOSE_RANGE_TELEPORT_THRESHOLD;
+    private static final ModConfigSpec.DoubleValue LICH_CLOSE_RANGE_TELEPORT_WEIGHT;
     private static final ModConfigSpec.ConfigValue<String> LICH_MISSILE_EFFECT_ID;
     private static final ModConfigSpec.IntValue LICH_MISSILE_EFFECT_DURATION;
     private static final ModConfigSpec.IntValue LICH_MISSILE_EFFECT_AMPLIFIER;
@@ -72,6 +79,27 @@ public class BMDConfig {
         LICH_HEALTH = builder
                 .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.health")
                 .defineInRange("health", 300.0, 1.0, 1000000.0);
+        LICH_MIN_ATTACK_DISTANCE = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.minAttackDistance")
+                .defineInRange("minAttackDistance", 4.0, 0.0, 64.0);
+        LICH_MAX_ATTACK_DISTANCE = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxAttackDistance")
+                .defineInRange("maxAttackDistance", 12.0, 1.0, 128.0);
+        LICH_MAX_HEIGHT_ABOVE_TARGET = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxHeightAboveTarget")
+                .defineInRange("maxHeightAboveTarget", 3.5, 0.5, 64.0);
+        LICH_MIN_TELEPORT_DISTANCE = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.minTeleportDistance")
+                .defineInRange("minTeleportDistance", 8.0, 1.0, 64.0);
+        LICH_MAX_TELEPORT_DISTANCE = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxTeleportDistance")
+                .defineInRange("maxTeleportDistance", 14.0, 2.0, 128.0);
+        LICH_CLOSE_RANGE_TELEPORT_THRESHOLD = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.closeRangeTeleportThreshold")
+                .defineInRange("closeRangeTeleportThreshold", 2.0, 0.0, 32.0);
+        LICH_CLOSE_RANGE_TELEPORT_WEIGHT = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.closeRangeTeleportWeight")
+                .defineInRange("closeRangeTeleportWeight", 1.5, 0.0, 64.0);
 
         builder.translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.missile").push("missile");
         LICH_MISSILE_EFFECT_ID = builder
@@ -220,6 +248,13 @@ public class BMDConfig {
         cfg.lichConfig.experienceDrop = LICH_EXPERIENCE_DROP.get();
         cfg.lichConfig.idleHealingPerTick = LICH_IDLE_HEALING_PER_TICK.get().floatValue();
         cfg.lichConfig.health = LICH_HEALTH.get();
+        cfg.lichConfig.minAttackDistance = LICH_MIN_ATTACK_DISTANCE.get();
+        cfg.lichConfig.maxAttackDistance = Math.max(cfg.lichConfig.minAttackDistance + 1.0, LICH_MAX_ATTACK_DISTANCE.get());
+        cfg.lichConfig.maxHeightAboveTarget = LICH_MAX_HEIGHT_ABOVE_TARGET.get();
+        cfg.lichConfig.minTeleportDistance = LICH_MIN_TELEPORT_DISTANCE.get();
+        cfg.lichConfig.maxTeleportDistance = Math.max(cfg.lichConfig.minTeleportDistance + 1.0, LICH_MAX_TELEPORT_DISTANCE.get());
+        cfg.lichConfig.closeRangeTeleportThreshold = LICH_CLOSE_RANGE_TELEPORT_THRESHOLD.get();
+        cfg.lichConfig.closeRangeTeleportWeight = LICH_CLOSE_RANGE_TELEPORT_WEIGHT.get();
         cfg.lichConfig.missile.mobEffectId = LICH_MISSILE_EFFECT_ID.get();
         cfg.lichConfig.missile.mobEffectDuration = LICH_MISSILE_EFFECT_DURATION.get();
         cfg.lichConfig.missile.mobEffectAmplifier = LICH_MISSILE_EFFECT_AMPLIFIER.get();

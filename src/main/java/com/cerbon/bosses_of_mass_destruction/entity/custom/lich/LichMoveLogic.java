@@ -1,5 +1,7 @@
 package com.cerbon.bosses_of_mass_destruction.entity.custom.lich;
 
+import com.cerbon.bosses_of_mass_destruction.config.BMDConfig;
+import com.cerbon.bosses_of_mass_destruction.config.mob.LichConfig;
 import com.cerbon.bosses_of_mass_destruction.entity.ai.TargetSwitcher;
 import com.cerbon.bosses_of_mass_destruction.entity.ai.action.IActionWithCooldown;
 import com.cerbon.bosses_of_mass_destruction.entity.damage.DamageMemory;
@@ -91,9 +93,10 @@ public class LichMoveLogic implements IDamageHandler, IActionWithCooldown, IEnti
                 .sum();
         Entity target = actor.getTarget();
         if (target == null) return 0.0;
-        return (actor.inLineOfSight(target) ? 0.0 : 4.0)
-                + (distanceTraveled > 0.25 ? 0.0 : 8.0)
-                + (actor.position().distanceTo(target.position()) < 6.0 ? 8.0 : 0.0);
+        LichConfig cfg = BMDConfig.INSTANCE.lichConfig;
+        return (actor.inLineOfSight(target) ? 0.0 : 2.0)
+                + (distanceTraveled > 0.25 ? 0.0 : 6.0)
+                + (actor.position().distanceTo(target.position()) < cfg.closeRangeTeleportThreshold ? cfg.closeRangeTeleportWeight : 0.0);
     }
 
     @Override

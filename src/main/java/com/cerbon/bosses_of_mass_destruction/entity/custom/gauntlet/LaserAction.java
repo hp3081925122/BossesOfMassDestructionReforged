@@ -76,7 +76,9 @@ public class LaserAction implements IActionWithCooldown {
                 () -> {
                     laserRenderPositions.clear();
                     entity.getEntityData().set(GauntletEntity.laserTarget, 0);
-                    entity.level().broadcastEntityEvent(entity, GauntletAttacks.laserAttackStop);
+                    if (!cancelAction.get()) {
+                        entity.level().broadcastEntityEvent(entity, GauntletAttacks.laserAttackStop);
+                    }
                 },
                 0
         );

@@ -1,5 +1,6 @@
 package com.cerbon.bosses_of_mass_destruction.entity.custom.lich;
 
+import com.cerbon.bosses_of_mass_destruction.config.BMDConfig;
 import com.cerbon.bosses_of_mass_destruction.entity.ai.ValidatedTargetSelector;
 import com.cerbon.bosses_of_mass_destruction.entity.ai.VelocitySteering;
 import com.cerbon.bosses_of_mass_destruction.entity.ai.goals.VelocityGoal;
@@ -26,8 +27,6 @@ public class LichMovement {
 
     private final double reactionDistance = 4.0;
     private final double idleWanderDistance = 50.0;
-    private final double tooFarFromTargetDistance = 30.0;
-    private final double tooCloseToTargetDistance = 15.0;
 
     public LichMovement(LichEntity entity) {
         this.entity = entity;
@@ -35,7 +34,7 @@ public class LichMovement {
     }
 
     public VelocityGoal buildAttackMovement() {
-        Function<Vec3, Boolean> tooCloseToTarget = v -> getWithinDistancePredicate(tooCloseToTargetDistance, entity::safeGetTargetPos).test(v);
+        Function<Vec3, Boolean> tooCloseToTarget = v -> getWithinDistancePredicate(BMDConfig.INSTANCE.lichConfig.minAttackDistance, entity::safeGetTargetPos).test(v);
         ValidDirectionAnd canMoveTowardsPositionValidator = getValidDirectionAnd(tooCloseToTarget);
         ValidatedTargetSelector targetSelector = new ValidatedTargetSelector(
                 iEntity,
@@ -50,21 +49,41 @@ public class LichMovement {
 
     @NotNull
     private ValidDirectionAnd getValidDirectionAnd(Function<Vec3, Boolean> tooCloseToTarget) {
-        Function<Vec3, Boolean> tooFarFromTarget = v -> !getWithinDistancePredicate(tooFarFromTargetDistance, entity::safeGetTargetPos).test(v);
+        Function<Vec3, Boolean> tooFarFromTarget = v -> !getWithinDistancePredicate(BMDConfig.INSTANCE.lichConfig.maxAttackDistance, entity::safeGetTargetPos).test(v);
         Function<Vec3, Boolean> movingToTarget = v -> MathUtils.movingTowards(entity.safeGetTargetPos(), entity.position(), v);
 
         return new ValidDirectionAnd(
                 Arrays.asList(
                         new CanMoveThrough(entity, reactionDistance),
-                        new InDesiredRange(tooCloseToTarget, tooFarFromTarget, movingToTarget)
+                        new InDesiredRange(tooCloseToTarget, tooFarFromTarget, movingToTarget),
+                        normedDir -> {
+                            LivingEntity target = entity.getTarget();
+                            if (target == null) return true;
+                            double maxHeight = BMDConfig.INSTANCE.lichConfig.maxHeightAboveTarget;
+                            double currentHeightDiff = entity.getY() - target.getY();
+                            double nextHeightDiff = currentHeightDiff + normedDir.y * reactionDistance;
+                            if (currentHeightDiff > maxHeight) {
+                                return normedDir.y <= 0.05;
+                            }
+                            return nextHeightDiff <= maxHeight + 0.5;
+                        }
                 )
         );
     }
 
     private void moveWhileAttacking(Vec3 velocity) {
-        entity.addDeltaMovement(velocity);
-
         LivingEntity target = entity.getTarget();
+        Vec3 adjustedVelocity = velocity;
+        if (target != null) {
+            double maxHeight = BMDConfig.INSTANCE.lichConfig.maxHeightAboveTarget;
+            double heightExcess = (entity.getY() - target.getY()) - maxHeight;
+            if (heightExcess > 0.0) {
+                double downwardPull = Math.min(0.08, heightExcess * 0.025);
+                adjustedVelocity = new Vec3(velocity.x, Math.min(velocity.y, 0.0) - downwardPull, velocity.z);
+            }
+        }
+        entity.addDeltaMovement(adjustedVelocity);
+
         if (target != null) {
             entity.getLookControl().setLookAt(target.position());
             VanillaCopiesServer.lookAtTarget(entity, target.position(), (float)entity.getHeadRotSpeed(), (float)entity.getMaxHeadXRot());

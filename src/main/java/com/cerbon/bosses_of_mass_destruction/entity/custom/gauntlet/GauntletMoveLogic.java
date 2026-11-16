@@ -28,6 +28,9 @@ public class GauntletMoveLogic implements IActionWithCooldown {
     @Override
     public int perform() {
         targetSwitcher.trySwitchTarget();
+        if (entity.getTarget() == null) {
+            return 20;
+        }
         byte moveByte = chooseMove();
         IActionWithCooldown action = actions.get(moveByte);
         if (action == null) throw new IllegalArgumentException(moveByte + " action not registered as an attack");

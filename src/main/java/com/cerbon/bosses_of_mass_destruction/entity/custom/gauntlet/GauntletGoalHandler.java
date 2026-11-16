@@ -28,6 +28,7 @@ public class GauntletGoalHandler implements INbtHandler, IMoveHandler, IDamageHa
     private final GauntletConfig mobConfig;
     private final GauntletMovement movementHelper;
     private boolean isAggroed = false;
+    private boolean goalsAdded = false;
 
     public GauntletGoalHandler(GauntletEntity entity, GoalSelector goalSelector, GoalSelector targetSelector, EventScheduler eventScheduler, GauntletConfig mobConfig) {
         this.entity = entity;
@@ -75,8 +76,12 @@ public class GauntletGoalHandler implements INbtHandler, IMoveHandler, IDamageHa
     }
 
     private void addGoals() {
+        if (goalsAdded) {
+            return;
+        }
         Level level = entity.level();
         if (level instanceof ServerLevel serverLevel){
+            goalsAdded = true;
             GauntletAttacks attackHelper = new GauntletAttacks(entity, eventScheduler, mobConfig, serverLevel);
             CompositeGoal attackGoal = new CompositeGoal(movementHelper.buildAttackMovement(), attackHelper.buildAttackGoal());
 

@@ -26,6 +26,13 @@ public class LichConfig {
     public int experienceDrop = 1500;
     public float idleHealingPerTick = 0.2f;
     public double health = 300.0;
+    public double minAttackDistance = 4.0;
+    public double maxAttackDistance = 12.0;
+    public double maxHeightAboveTarget = 3.5;
+    public double minTeleportDistance = 8.0;
+    public double maxTeleportDistance = 14.0;
+    public double closeRangeTeleportThreshold = 2.0;
+    public double closeRangeTeleportWeight = 1.5;
     public Missile missile = new Missile();
     public Comet comet = new Comet();
     public SummonMechanic summonMechanic = new SummonMechanic();
