@@ -41,7 +41,7 @@ public final class BMDModEvents {
     public static void createAttributes(EntityAttributeCreationEvent event) {
         BMDConfig cfg = BMDConfig.INSTANCE;
         event.put(BMDEntities.LICH.get(), Mob.createMobAttributes()
-                .add(Attributes.FLYING_SPEED, 5.0)
+                .add(Attributes.FLYING_SPEED, cfg.lichConfig.flyingSpeed)
                 .add(Attributes.MAX_HEALTH, cfg.lichConfig.health)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.ATTACK_DAMAGE, cfg.lichConfig.missile.damage)

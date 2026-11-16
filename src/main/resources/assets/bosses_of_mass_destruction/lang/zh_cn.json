@@ -99,6 +99,7 @@
     "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.experienceDrop":  "经验掉落量",
     "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.idleHealingPerTick":  "脱战状态每刻的自愈量",
     "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.health":  "生命值",
+    "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.flyingSpeed":  "飞行速度",
     "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.minAttackDistance":  "战斗最小保持距离",
     "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxAttackDistance":  "战斗最大保持距离",
     "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxHeightAboveTarget":  "高于目标的最大悬空高度",

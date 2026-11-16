@@ -116,6 +116,7 @@
   "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.experienceDrop" : "Experience Drop",
   "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.idleHealingPerTick" : "Idle Healing per Tick",
   "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.health" : "Health",
+  "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.flyingSpeed" : "Flying Speed",
   "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.minAttackDistance" : "Minimum Attack Distance",
   "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxAttackDistance" : "Maximum Attack Distance",
   "text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxHeightAboveTarget" : "Max Flight Height Above Target",

@@ -26,7 +26,8 @@ public class LichConfig {
     public int experienceDrop = 1500;
     public float idleHealingPerTick = 0.2f;
     public double health = 300.0;
-    public double minAttackDistance = 4.0;
+    public double flyingSpeed = 2.4;
+    public double minAttackDistance = 3.0;
     public double maxAttackDistance = 12.0;
     public double maxHeightAboveTarget = 3.5;
     public double minTeleportDistance = 8.0;

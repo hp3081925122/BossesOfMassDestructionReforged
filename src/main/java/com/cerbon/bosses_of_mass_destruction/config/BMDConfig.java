@@ -19,6 +19,7 @@ public class BMDConfig {
     private static final ModConfigSpec.IntValue LICH_EXPERIENCE_DROP;
     private static final ModConfigSpec.DoubleValue LICH_IDLE_HEALING_PER_TICK;
     private static final ModConfigSpec.DoubleValue LICH_HEALTH;
+    private static final ModConfigSpec.DoubleValue LICH_FLYING_SPEED;
     private static final ModConfigSpec.DoubleValue LICH_MIN_ATTACK_DISTANCE;
     private static final ModConfigSpec.DoubleValue LICH_MAX_ATTACK_DISTANCE;
     private static final ModConfigSpec.DoubleValue LICH_MAX_HEIGHT_ABOVE_TARGET;
@@ -79,9 +80,12 @@ public class BMDConfig {
         LICH_HEALTH = builder
                 .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.health")
                 .defineInRange("health", 300.0, 1.0, 1000000.0);
+        LICH_FLYING_SPEED = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.flyingSpeed")
+                .defineInRange("flyingSpeed", 2.4, 0.1, 20.0);
         LICH_MIN_ATTACK_DISTANCE = builder
                 .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.minAttackDistance")
-                .defineInRange("minAttackDistance", 4.0, 0.0, 64.0);
+                .defineInRange("minAttackDistance", 3.0, 0.0, 64.0);
         LICH_MAX_ATTACK_DISTANCE = builder
                 .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxAttackDistance")
                 .defineInRange("maxAttackDistance", 12.0, 1.0, 128.0);
@@ -248,6 +252,7 @@ public class BMDConfig {
         cfg.lichConfig.experienceDrop = LICH_EXPERIENCE_DROP.get();
         cfg.lichConfig.idleHealingPerTick = LICH_IDLE_HEALING_PER_TICK.get().floatValue();
         cfg.lichConfig.health = LICH_HEALTH.get();
+        cfg.lichConfig.flyingSpeed = LICH_FLYING_SPEED.get();
         cfg.lichConfig.minAttackDistance = LICH_MIN_ATTACK_DISTANCE.get();
         cfg.lichConfig.maxAttackDistance = Math.max(cfg.lichConfig.minAttackDistance + 1.0, LICH_MAX_ATTACK_DISTANCE.get());
         cfg.lichConfig.maxHeightAboveTarget = LICH_MAX_HEIGHT_ABOVE_TARGET.get();

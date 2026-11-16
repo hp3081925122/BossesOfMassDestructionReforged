@@ -20,6 +20,10 @@ public final class BMDBossAttributeApplier {
         BMDConfig cfg = BMDConfig.INSTANCE;
         if (entity instanceof LichEntity) {
             applyAttributes(entity, cfg.lichConfig.health, cfg.lichConfig.missile.damage, null);
+            AttributeInstance flyingAttr = entity.getAttribute(Attributes.FLYING_SPEED);
+            if (flyingAttr != null) {
+                flyingAttr.setBaseValue(cfg.lichConfig.flyingSpeed);
+            }
         } else if (entity instanceof ObsidilithEntity) {
             applyAttributes(entity, cfg.obsidilithConfig.health, cfg.obsidilithConfig.attack, cfg.obsidilithConfig.armor);
         } else if (entity instanceof GauntletEntity) {

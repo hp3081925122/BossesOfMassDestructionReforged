@@ -42,3 +42,6 @@ mctest/
 MIGRATION*.md
 SERVER_VALIDATION*.md
 docs/迁移/
+
+# CF 项目创建资料不提交
+curseforge/

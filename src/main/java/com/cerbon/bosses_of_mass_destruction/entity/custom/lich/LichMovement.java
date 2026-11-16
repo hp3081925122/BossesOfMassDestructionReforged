@@ -1,6 +1,7 @@
 package com.cerbon.bosses_of_mass_destruction.entity.custom.lich;
 
 import com.cerbon.bosses_of_mass_destruction.config.BMDConfig;
+import com.cerbon.bosses_of_mass_destruction.entity.ai.ISteering;
 import com.cerbon.bosses_of_mass_destruction.entity.ai.ValidatedTargetSelector;
 import com.cerbon.bosses_of_mass_destruction.entity.ai.VelocitySteering;
 import com.cerbon.bosses_of_mass_destruction.entity.ai.goals.VelocityGoal;
@@ -34,7 +35,11 @@ public class LichMovement {
     }
 
     public VelocityGoal buildAttackMovement() {
-        Function<Vec3, Boolean> tooCloseToTarget = v -> getWithinDistancePredicate(BMDConfig.INSTANCE.lichConfig.minAttackDistance, entity::safeGetTargetPos).test(v);
+        Function<Vec3, Boolean> tooCloseToTarget = v -> MathUtils.withinDistance(
+                entity.position().add(v.scale(0.5)),
+                entity.safeGetTargetPos(),
+                BMDConfig.INSTANCE.lichConfig.minAttackDistance
+        );
         ValidDirectionAnd canMoveTowardsPositionValidator = getValidDirectionAnd(tooCloseToTarget);
         ValidatedTargetSelector targetSelector = new ValidatedTargetSelector(
                 iEntity,
@@ -113,8 +118,8 @@ public class LichMovement {
         );
     }
 
-    private VelocitySteering createSteering() {
-        return new VelocitySteering(iEntity, entity.getAttributeValue(Attributes.FLYING_SPEED), 120.0);
+    private ISteering createSteering() {
+        return target -> new VelocitySteering(iEntity, entity.getAttributeValue(Attributes.FLYING_SPEED), 120.0).accelerateTo(target);
     }
 
     private Predicate<Vec3> getWithinDistancePredicate(double distance, Supplier<Vec3> targetPos) {
