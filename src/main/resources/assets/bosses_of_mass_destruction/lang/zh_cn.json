@@ -134,6 +134,8 @@
     "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.spawnAncientDebrisOnDeath":  "死亡后生成下界残骸",
     "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.energizedPunchExplosionSize":  "充能攻击爆炸强度",
     "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.normalPunchExplosionMultiplier":  "普通攻击爆炸倍率",
+    "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.eyeDamageMultiplier":  "眼睛受击伤害倍率",
+    "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.nonEyeDamageMultiplier":  "其余部位受击伤害倍率",
     "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.arenaGeneration":  "斗技场生成",
     "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.arenaGeneration.generationSpacing":  "异种结构间隔",
     "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.arenaGeneration.generationSeparation":  "同种结构间隔",

@@ -196,17 +196,18 @@ public abstract class BaseEntity extends PathfinderMob implements GeoEntity {
     public boolean hurtServer(@NotNull ServerLevel level, @NotNull DamageSource source, float amount) {
         EntityStats stats = new EntityStats(this);
         IDamageHandler handler = damageHandler;
+        float adjustedAmount = handler != null ? handler.modifyDamage(this, source, amount) : amount;
 
         if (handler != null) {
-            handler.beforeDamage(stats, source, amount);
+            handler.beforeDamage(stats, source, adjustedAmount);
         }
 
         boolean result = handler != null
-                ? handler.shouldDamage(this, source, amount) && super.hurtServer(level, source, amount)
-                : super.hurtServer(level, source, amount);
+                ? handler.shouldDamage(this, source, adjustedAmount) && super.hurtServer(level, source, adjustedAmount)
+                : super.hurtServer(level, source, adjustedAmount);
 
         if (handler != null) {
-            handler.afterDamage(stats, source, amount, result);
+            handler.afterDamage(stats, source, adjustedAmount, result);
         }
 
         return result;

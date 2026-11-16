@@ -1,5 +1,6 @@
 package com.cerbon.bosses_of_mass_destruction.entity.custom.gauntlet;
 
+import com.cerbon.bosses_of_mass_destruction.config.BMDConfig;
 import com.cerbon.bosses_of_mass_destruction.entity.damage.IDamageHandler;
 import com.cerbon.bosses_of_mass_destruction.entity.util.IEntityStats;
 import com.cerbon.bosses_of_mass_destruction.packet.custom.ChangeHitboxS2CPacket;
@@ -27,6 +28,8 @@ public class GauntletHitboxes implements IDamageHandler {
     private final String rootBoxPitch = "rootPitch";
     private final String rootBoxYaw = "rootYaw";
     private String nextDamagedPart;
+    private boolean pendingEyeHit;
+    private double pendingDamageMultiplier = 1.0;
     private final String eyeBox = "eye";
     private final String fingersBox = "fingers";
     private final String thumbBox = "thumb";
@@ -119,32 +122,80 @@ public class GauntletHitboxes implements IDamageHandler {
     public void afterDamage(IEntityStats stats, DamageSource damageSource, float amount, boolean result) {}
 
     @Override
-    public boolean shouldDamage(LivingEntity actor, DamageSource damageSource, float amount) {
+    public float modifyDamage(LivingEntity actor, DamageSource damageSource, float amount) {
         String part = nextDamagedPart;
         nextDamagedPart = null;
 
-        if (disableHitboxesForCompatibility) return true;
-        if (part != null && part.equals(eyeBox) || damageSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+        if (damageSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            pendingEyeHit = true;
+            pendingDamageMultiplier = 1.0;
+            return amount;
+        }
 
-        if (damageSource.is(DamageTypeTags.IS_EXPLOSION)){
+        boolean hitEye = isEyeHit(damageSource, part);
+        pendingEyeHit = hitEye;
+
+        if (hitEye) {
+            pendingDamageMultiplier = BMDConfig.INSTANCE.gauntletConfig.eyeDamageMultiplier;
+            return (float) (amount * pendingDamageMultiplier);
+        }
+
+        if (disableHitboxesForCompatibility) {
+            pendingDamageMultiplier = 1.0;
+            return amount;
+        }
+
+        pendingDamageMultiplier = BMDConfig.INSTANCE.gauntletConfig.nonEyeDamageMultiplier;
+        return (float) (amount * pendingDamageMultiplier);
+    }
+
+    private boolean isEyeHit(DamageSource damageSource, String part) {
+        if (eyeBox.equals(part)) {
+            return true;
+        }
+        if (currentHitbox == hitboxes && damageSource.is(DamageTypeTags.IS_EXPLOSION)) {
             Vec3 pos = damageSource.getSourcePosition();
-            if (pos != null){
+            if (pos != null) {
                 Vec3 explosionDirection = MathUtils.unNormedDirection(pos, MobUtils.eyePos(entity));
-                if (!MathUtils.facingSameDirection(explosionDirection, entity.getLookAngle()))
+                if (!MathUtils.facingSameDirection(explosionDirection, entity.getLookAngle())) {
                     return true;
+                }
             }
         }
-
-        if (!damageSource.is(DamageTypeTags.IS_PROJECTILE)){
-            Entity entity1 = damageSource.getEntity();
-            if (entity1 instanceof LivingEntity livingEntity){
-                livingEntity.knockback(0.5, actor.getX() - livingEntity.getX(), actor.getZ() - livingEntity.getZ(), damageSource, amount);
-            }
-        }
-
-        if (!damageSource.is(DamageTypeTags.IS_FIRE))
-            entity.playSound(BMDSounds.GAUNTLET_CLINK.get(), 1.0f, SoundUtils.randomPitch(actor.getRandom()));
-
         return false;
+    }
+
+    @Override
+    public boolean shouldDamage(LivingEntity actor, DamageSource damageSource, float amount) {
+        boolean hitEye = pendingEyeHit;
+        double multiplier = pendingDamageMultiplier;
+        pendingEyeHit = false;
+        pendingDamageMultiplier = 1.0;
+
+        if (damageSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || disableHitboxesForCompatibility) {
+            return true;
+        }
+
+        if (hitEye) {
+            return multiplier > 0.0;
+        }
+
+        if (multiplier <= 0.0) {
+            if (!damageSource.is(DamageTypeTags.IS_PROJECTILE)) {
+                Entity entity1 = damageSource.getEntity();
+                if (entity1 instanceof LivingEntity livingEntity) {
+                    livingEntity.knockback(0.5, actor.getX() - livingEntity.getX(), actor.getZ() - livingEntity.getZ(), damageSource, amount);
+                }
+            }
+            if (!damageSource.is(DamageTypeTags.IS_FIRE)) {
+                entity.playSound(BMDSounds.GAUNTLET_CLINK.get(), 1.0f, SoundUtils.randomPitch(actor.getRandom()));
+            }
+            return false;
+        }
+
+        if (!damageSource.is(DamageTypeTags.IS_FIRE)) {
+            entity.playSound(BMDSounds.GAUNTLET_CLINK.get(), 1.0f, SoundUtils.randomPitch(actor.getRandom()));
+        }
+        return true;
     }
 }

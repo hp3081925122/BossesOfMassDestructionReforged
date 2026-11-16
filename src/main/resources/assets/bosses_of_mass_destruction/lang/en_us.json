@@ -153,6 +153,8 @@
   "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.spawnAncientDebrisOnDeath" : "Spawn Ancient Debris On Death",
   "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.energizedPunchExplosionSize" : "Energized Punch Explosion Strength",
   "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.normalPunchExplosionMultiplier" : "Normal Punch Explosion Multiplier",
+  "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.eyeDamageMultiplier" : "Eye Hit Damage Multiplier",
+  "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.nonEyeDamageMultiplier" : "Non-Eye Hit Damage Multiplier",
   "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.arenaGeneration" : "Arena Generation",
   "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.arenaGeneration.generationSpacing" : "Generation Spacing",
   "text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.arenaGeneration.generationSeparation" : "Generation Separation",

@@ -34,4 +34,12 @@ public class CompositeDamageHandler implements IDamageHandler {
 
         return true;
     }
+
+    @Override
+    public float modifyDamage(LivingEntity actor, DamageSource damageSource, float amount) {
+        float modified = amount;
+        for (IDamageHandler handler : handlerList)
+            modified = handler.modifyDamage(actor, damageSource, modified);
+        return modified;
+    }
 }

@@ -9,4 +9,6 @@ public class GauntletConfig {
     public boolean spawnAncientDebrisOnDeath = true;
     public double energizedPunchExplosionSize = 4.5;
     public double normalPunchExplosionMultiplier = 1.5;
+    public double eyeDamageMultiplier = 2.0;
+    public double nonEyeDamageMultiplier = 0.5;
 }

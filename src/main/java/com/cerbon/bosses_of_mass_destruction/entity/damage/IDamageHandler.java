@@ -9,4 +9,7 @@ public interface IDamageHandler {
     void afterDamage(IEntityStats stats, DamageSource damageSource, float amount, boolean result);
     boolean shouldDamage(LivingEntity actor, DamageSource damageSource, float amount);
 
+    default float modifyDamage(LivingEntity actor, DamageSource damageSource, float amount) {
+        return amount;
+    }
 }

@@ -44,6 +44,8 @@ public class BMDConfig {
     private static final ModConfigSpec.BooleanValue GAUNTLET_SPAWN_ANCIENT_DEBRIS_ON_DEATH;
     private static final ModConfigSpec.DoubleValue GAUNTLET_ENERGIZED_PUNCH_EXPLOSION_SIZE;
     private static final ModConfigSpec.DoubleValue GAUNTLET_NORMAL_PUNCH_EXPLOSION_MULTIPLIER;
+    private static final ModConfigSpec.DoubleValue GAUNTLET_EYE_DAMAGE_MULTIPLIER;
+    private static final ModConfigSpec.DoubleValue GAUNTLET_NON_EYE_DAMAGE_MULTIPLIER;
 
     private static final ModConfigSpec.DoubleValue VOID_BLOSSOM_HEALTH;
     private static final ModConfigSpec.DoubleValue VOID_BLOSSOM_ARMOR;
@@ -153,6 +155,12 @@ public class BMDConfig {
         GAUNTLET_NORMAL_PUNCH_EXPLOSION_MULTIPLIER = builder
                 .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.normalPunchExplosionMultiplier")
                 .defineInRange("normalPunchExplosionMultiplier", 1.5, 0.0, 100.0);
+        GAUNTLET_EYE_DAMAGE_MULTIPLIER = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.eyeDamageMultiplier")
+                .defineInRange("eyeDamageMultiplier", 2.0, 0.0, 100.0);
+        GAUNTLET_NON_EYE_DAMAGE_MULTIPLIER = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.nonEyeDamageMultiplier")
+                .defineInRange("nonEyeDamageMultiplier", 0.5, 0.0, 100.0);
         builder.pop();
 
         builder.translation("text.autoconfig.bosses_of_mass_destruction.category.VoidBlossom").push("VoidBlossom");
@@ -233,6 +241,8 @@ public class BMDConfig {
         cfg.gauntletConfig.spawnAncientDebrisOnDeath = GAUNTLET_SPAWN_ANCIENT_DEBRIS_ON_DEATH.get();
         cfg.gauntletConfig.energizedPunchExplosionSize = GAUNTLET_ENERGIZED_PUNCH_EXPLOSION_SIZE.get();
         cfg.gauntletConfig.normalPunchExplosionMultiplier = GAUNTLET_NORMAL_PUNCH_EXPLOSION_MULTIPLIER.get();
+        cfg.gauntletConfig.eyeDamageMultiplier = GAUNTLET_EYE_DAMAGE_MULTIPLIER.get();
+        cfg.gauntletConfig.nonEyeDamageMultiplier = GAUNTLET_NON_EYE_DAMAGE_MULTIPLIER.get();
 
         cfg.voidBlossomConfig.health = VOID_BLOSSOM_HEALTH.get();
         cfg.voidBlossomConfig.armor = VOID_BLOSSOM_ARMOR.get();
