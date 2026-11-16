@@ -39,6 +39,7 @@ public class LichConfig {
 
     public static class Comet {
         public float explosionStrength = 4.0f;
+        public boolean destroysBlocks = false;
     }
 
     public static class SummonMechanic {

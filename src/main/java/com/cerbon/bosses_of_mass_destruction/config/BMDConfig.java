@@ -24,6 +24,7 @@ public class BMDConfig {
     private static final ModConfigSpec.IntValue LICH_MISSILE_EFFECT_AMPLIFIER;
     private static final ModConfigSpec.DoubleValue LICH_MISSILE_DAMAGE;
     private static final ModConfigSpec.DoubleValue LICH_COMET_EXPLOSION_STRENGTH;
+    private static final ModConfigSpec.BooleanValue LICH_COMET_DESTROYS_BLOCKS;
     private static final ModConfigSpec.BooleanValue LICH_SUMMON_ENABLED;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> LICH_SUMMON_ENTITIES;
     private static final ModConfigSpec.IntValue LICH_SUMMON_NUM_KILLS;
@@ -91,6 +92,9 @@ public class BMDConfig {
         LICH_COMET_EXPLOSION_STRENGTH = builder
                 .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.comet.explosionStrength")
                 .defineInRange("explosionStrength", 4.0, 0.0, 100.0);
+        LICH_COMET_DESTROYS_BLOCKS = builder
+                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.comet.destroysBlocks")
+                .define("destroysBlocks", false);
         builder.pop();
 
         builder.translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.summonMechanic").push("summonMechanic");
@@ -221,6 +225,7 @@ public class BMDConfig {
         cfg.lichConfig.missile.mobEffectAmplifier = LICH_MISSILE_EFFECT_AMPLIFIER.get();
         cfg.lichConfig.missile.damage = LICH_MISSILE_DAMAGE.get();
         cfg.lichConfig.comet.explosionStrength = LICH_COMET_EXPLOSION_STRENGTH.get().floatValue();
+        cfg.lichConfig.comet.destroysBlocks = LICH_COMET_DESTROYS_BLOCKS.get();
         cfg.lichConfig.summonMechanic.isEnabled = LICH_SUMMON_ENABLED.get();
         cfg.lichConfig.summonMechanic.entitiesThatCountToSummonCounter = new ArrayList<>(new LinkedHashSet<>(LICH_SUMMON_ENTITIES.get()));
         cfg.lichConfig.summonMechanic.numEntitiesKilledToDropSoulStar = LICH_SUMMON_NUM_KILLS.get();

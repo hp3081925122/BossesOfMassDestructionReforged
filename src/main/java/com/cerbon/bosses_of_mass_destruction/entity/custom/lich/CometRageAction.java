@@ -43,7 +43,14 @@ public class CometRageAction implements IActionWithCooldown {
         this.cometThrower = offset -> new ProjectileThrower(
                 () -> {
                     CometProjectile projectile = new CometProjectile(entity, entity.level(), vec3 ->
-                            entity.level().explode(entity, vec3.x, vec3.y, vec3.z, lichConfig.comet.explosionStrength, Level.ExplosionInteraction.MOB), Collections.singletonList(MinionAction.summonEntityType));
+                            entity.level().explode(
+                                    entity,
+                                    vec3.x,
+                                    vec3.y,
+                                    vec3.z,
+                                    lichConfig.comet.explosionStrength,
+                                    lichConfig.comet.destroysBlocks ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE
+                            ), Collections.singletonList(MinionAction.summonEntityType));
 
                     MobUtils.setPos(projectile, MobUtils.eyePos(entity).add(offset));
                     return new ProjectileThrower.ProjectileData(projectile, 1.6f, 0f, 0.2);
