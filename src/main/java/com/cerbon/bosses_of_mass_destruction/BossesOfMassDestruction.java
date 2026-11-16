@@ -29,7 +29,7 @@ public final class BossesOfMassDestruction {
     public static final String MOD_ID = BMDConstants.MOD_ID;
 
     public BossesOfMassDestruction(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.COMMON, BMDConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.LOCAL, BMDConfig.SPEC);
         modEventBus.addListener(BMDConfig::onConfigLoading);
         modEventBus.addListener(BMDConfig::onConfigReloading);
 

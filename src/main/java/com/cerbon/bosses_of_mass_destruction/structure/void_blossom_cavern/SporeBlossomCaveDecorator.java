@@ -13,9 +13,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.*;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -31,14 +30,14 @@ public class SporeBlossomCaveDecorator implements ICaveDecorator{
     private final RandomSource random;
 
     private final List<BlockPos> sporeBlossomPositions = new ArrayList<>();
-    private final ConfiguredFeature<SimpleBlockConfiguration, Feature<SimpleBlockConfiguration>> sporeBlossom = new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SPORE_BLOSSOM)));
+    private final Feature sporeBlossom = new SimpleBlockFeature(BlockStateProvider.of(Blocks.SPORE_BLOSSOM));
     private final PlacedFeature placedFeature = new PlacedFeature(
             Holder.direct(sporeBlossom), Arrays.asList(
                     CountPlacement.of(25),
                     InSquarePlacement.spread(),
                     PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                     EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                    RandomOffsetPlacement.vertical(ConstantInt.of(-1))
+                    OffsetPlacement.vertical(ConstantInt.of(-1))
             )
     );
 

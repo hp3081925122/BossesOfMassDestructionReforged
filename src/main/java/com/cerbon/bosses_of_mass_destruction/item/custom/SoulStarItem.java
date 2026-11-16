@@ -156,7 +156,7 @@ public class SoulStarItem extends Item {
                         itemStack.shrink(1);
 
                     player.awardStat(Stats.ITEM_USED.get(this));
-                    player.swing(usedHand, true);
+                    player.swing(usedHand, itemStack.getInteractAnimation(), true);
                     return InteractionResult.SUCCESS;
                 }
                 return InteractionResult.PASS;

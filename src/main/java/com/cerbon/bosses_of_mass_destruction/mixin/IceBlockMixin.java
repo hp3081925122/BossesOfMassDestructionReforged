@@ -4,11 +4,10 @@ import com.cerbon.bosses_of_mass_destruction.structure.BMDStructures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IceBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -23,17 +22,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class IceBlockMixin {
     @Inject(method = "playerDestroy", at = @At("TAIL"))
     private void bmd$onAfterBreak(
-            Level level,
-            Player player,
+            ServerLevel serverLevel,
+            ServerPlayer player,
             BlockPos pos,
             BlockState state,
             @Nullable BlockEntity blockEntity,
             ItemStack stack,
             CallbackInfo ci
     ) {
-        var lookup = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var lookup = serverLevel.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         if (EnchantmentHelper.getItemEnchantmentLevel(lookup.getOrThrow(Enchantments.SILK_TOUCH), stack) == 0
-                && level instanceof ServerLevel serverLevel
                 && serverLevel.structureManager().getStructureAt(
                         pos,
                         serverLevel.structureManager().registryAccess()
@@ -41,7 +39,7 @@ public class IceBlockMixin {
                                 .getOrThrow(BMDStructures.LICH_STRUCTURE_REGISTRY.getConfiguredStructureKey())
                                 .value()
                 ).isValid()) {
-            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            serverLevel.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
     }
 }

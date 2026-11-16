@@ -6,12 +6,10 @@
         {
           "type": "minecraft:item",
           "name": "bosses_of_mass_destruction:void_thorn",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 2
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 2
+          }
         }
       ]
     },
@@ -21,15 +19,14 @@
         {
           "type": "minecraft:item",
           "name": "bosses_of_mass_destruction:crystal_fruit",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "min": 2,
+              "max": 3,
+              "type": "minecraft:uniform"
             }
-          ]
+          }
         }
       ]
     }

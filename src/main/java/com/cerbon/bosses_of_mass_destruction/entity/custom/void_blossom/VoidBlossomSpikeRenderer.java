@@ -64,8 +64,8 @@ public class VoidBlossomSpikeRenderer implements IRenderer<VoidBlossomEntity> {
         Vec3 bottomPos = spike.offset();
         float n = (float) Math.acos(bottomPos.y);
         float o = (float) Math.atan2(bottomPos.z, bottomPos.x);
-        poseStack.mulPose(Axis.YP.rotationDegrees((1.5707964f - o) * 57.295776f));
-        poseStack.mulPose(Axis.XP.rotationDegrees(n * 57.295776f));
+        poseStack.rotate(Axis.YP.rotationDegrees((1.5707964f - o) * 57.295776f));
+        poseStack.rotate(Axis.XP.rotationDegrees(n * 57.295776f));
 
         float q = 0.0F;
         int red = (int) (Vec3Colors.WHITE.x * 255);

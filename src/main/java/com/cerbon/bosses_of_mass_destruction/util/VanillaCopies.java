@@ -24,8 +24,8 @@ public class VanillaCopies {
             Quaternionf rotation
     ) {
         poseStack.pushPose();
-        poseStack.mulPose(cameraState.orientation);
-        poseStack.mulPose(rotation);
+        poseStack.rotate(cameraState.orientation);
+        poseStack.rotate(rotation);
         renderTasks.submitCustomGeometry(poseStack, type, (pose, vertexConsumer) -> {
             Matrix4f matrix4f = pose.pose();
             produceVertex(vertexConsumer, matrix4f, pose, light, 0.0f, 0, 0, 1);
@@ -76,8 +76,8 @@ public class VanillaCopies {
         vec33 = vec33.normalize();
         float n = (float) Math.acos(vec33.y);
         float o = (float) Math.atan2(vec33.z, vec33.x);
-        poseStack.mulPose(Axis.YP.rotationDegrees((1.5707964f - o) * 57.295776f));
-        poseStack.mulPose(Axis.XP.rotationDegrees(n * 57.295776f));
+        poseStack.rotate(Axis.YP.rotationDegrees((1.5707964f - o) * 57.295776f));
+        poseStack.rotate(Axis.XP.rotationDegrees(n * 57.295776f));
 
         float q = j * 0.05F * -1.5F;
         int red = (int) (color.x() * 255);

@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.synth.Noise;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 import java.util.Arrays;
@@ -60,7 +60,7 @@ public class VoidBlossomCavernPieceGenerator implements IPieceGenerator {
 
         List<Pair<BlockPos, Integer>> randoms = new LinkedList<>();
         WorldgenRandom worldgenRandom = new WorldgenRandom(new LegacyRandomSource(level.getSeed()));
-        NormalNoise normalNoise = NormalNoise.create(worldgenRandom, -4, 1.0);
+        Noise normalNoise = NormalNoise.createParity(-4, 1.0).create(worldgenRandom);
         double d = (double) distributionPoints / (double) outerWallDistance.maxInclusive();
         double airThickness = 1.0 / Math.sqrt(25.2 + d);
         double outerLayerThickness = 1.0 / Math.sqrt(30.2 + d);
@@ -78,7 +78,7 @@ public class VoidBlossomCavernPieceGenerator implements IPieceGenerator {
             r++;
         }
 
-        Predicate<BlockState> predicate = Feature.isReplaceable(BlockTags.FEATURES_CANNOT_REPLACE);
+        Predicate<BlockState> predicate = state -> !state.is(BlockTags.FEATURES_CANNOT_REPLACE);
         Iterator<BlockPos> positions = BlockPos.betweenClosed(pos.offset(minXZ, minY, minXZ), pos.offset(maxXZ, maxY, maxXZ)).iterator();
         while (true) {
             double noisedDistance;
@@ -90,7 +90,7 @@ public class VoidBlossomCavernPieceGenerator implements IPieceGenerator {
 
                 samplePos = positions.next();
 
-                double noise = normalNoise.getValue(
+                double noise = normalNoise.get(
                         samplePos.getX(),
                         samplePos.getY(),
                         samplePos.getZ()
@@ -138,6 +138,6 @@ public class VoidBlossomCavernPieceGenerator implements IPieceGenerator {
         if (predicate.get()) structurePiece.placeBlock(level, blockState, samplePos, boundingBox);
 
         for (ICaveDecorator decorator : caveDecorators)
-            decorator.onBlockPlaced(new BlockPos(samplePos), blockState.getBlock());
+            decorator.onBlockPlaced(samplePos.immutable(), blockState.getBlock());
     }
 }

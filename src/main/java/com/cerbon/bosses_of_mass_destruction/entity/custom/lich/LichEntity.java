@@ -134,7 +134,7 @@ public class LichEntity extends BaseEntity {
     public void serverTick(ServerLevel serverLevel) {
         if (shouldSetToNighttime) {
             serverLevel.dimensionType().defaultClock().ifPresent(clock -> {
-                long cur = serverLevel.getServer().clockManager().getTotalTicks(clock);
+                long cur = serverLevel.getServer().clockManager().getInstance(clock).totalTicks();
                 long next = LichUtils.timeToNighttime(cur);
                 if (next != cur) {
                     serverLevel.getServer().clockManager().setTotalTicks(clock, next);

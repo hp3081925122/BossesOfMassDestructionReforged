@@ -26,12 +26,13 @@ public class EternalNightRenderer implements IRenderer<LichEntity> {
 
         if (entity.shouldSetToNighttime && level instanceof ClientLevel clientLevel && isAddedToWorld) {
             clientLevel.dimensionType().defaultClock().ifPresent(clock -> {
-                long cur = clientLevel.clockManager().getTotalTicks(clock);
+                var instance = clientLevel.clockManager().getInstance(clock);
+                long cur = instance.totalTicks();
                 long next = LichUtils.timeToNighttime(cur);
                 if (next != cur) {
                     clientLevel.clockManager().handleUpdates(
                             clientLevel.getGameTime(),
-                            Map.of(clock, new ClockNetworkState(next, clientLevel.clockManager().getPartialTick(clock), 1.0F))
+                            Map.of(clock, new ClockNetworkState(next, instance.partialTick(), 1.0F))
                     );
                 }
             });

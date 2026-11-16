@@ -82,9 +82,9 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
-    implementation "maven.modrinth:8BmcQJ2H:IEGPh4CJ"
-    implementation "maven.modrinth:u6dRKJwZ:lU7Sz0zI"
-    implementation "maven.modrinth:nvQzSEkH:GBES6etT"
+    implementation "maven.modrinth:8BmcQJ2H:2s1O42FX"
+    implementation "maven.modrinth:u6dRKJwZ:hvy9mHtw"
+    implementation "maven.modrinth:nvQzSEkH:dVB8U7Td"
 }
 
 tasks.withType(ProcessResources).configureEach {

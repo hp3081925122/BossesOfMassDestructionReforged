@@ -9,16 +9,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class MossFloorCaveDecorator implements ICaveDecorator{
@@ -49,17 +45,8 @@ public class MossFloorCaveDecorator implements ICaveDecorator{
 
         for (BlockPos mossPos : spacedMossPositions)
             if (boundingBox.isInside(mossPos)){
-                ConfiguredFeature<?, ?> configuredFeature = BMDUtils.getConfiguredFeature(level, CaveFeatures.MOSS_PATCH);
-                Feature.VEGETATION_PATCH.place(
-                        new FeaturePlaceContext<>(
-                                Optional.of(configuredFeature),
-                                level,
-                                chunkGenerator,
-                                random,
-                                mossPos,
-                                (VegetationPatchConfiguration) configuredFeature.config()
-                        )
-                );
+                Feature configuredFeature = BMDUtils.getConfiguredFeature(level, CaveFeatures.MOSS_PATCH);
+                configuredFeature.place(level, chunkGenerator, random, mossPos);
             }
     }
 }
