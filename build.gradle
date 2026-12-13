@@ -1,10 +1,14 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
 repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
     maven {
         name = 'Modrinth Maven'
         url = 'https://api.modrinth.com/maven'
@@ -12,68 +16,37 @@ repositories {
             includeGroup 'maven.modrinth'
         }
     }
-    maven {
-        url = 'https://www.cursemaven.com'
-        content {
-            includeGroup 'curse.maven'
-        }
-    }
+    mavenCentral()
 }
 
 version = project.mod_version
 group = project.mod_group_id
 
 base {
-    archivesName = "${project.mod_id}-${project.minecraft_version}-neoforge"
+    archivesName = "${project.mod_id}-${project.minecraft_version}-fabric"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
 
-neoForge {
-    version = project.neo_version
-    interfaceInjectionData = files('gradle/interface_injections/geckolib.json')
-
+loom {
     runs {
         configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            systemProperty 'geckolib.disable_examples', 'true'
-            logLevel = org.slf4j.event.Level.DEBUG
+            property("geckolib.disable_examples", "true")
         }
-
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            if (project.hasProperty('selfmcpWindow')) {
-                systemProperty 'selfmcp.window', project.property('selfmcpWindow').toString()
-            }
-            if (project.hasProperty('renderPreviewOut')) {
-                systemProperty 'render_preview.outputDir', project.property('renderPreviewOut').toString()
-            }
             if (project.hasProperty('quickPlaySingleplayer')) {
-                programArguments.addAll('--quickPlaySingleplayer', project.property('quickPlaySingleplayer').toString())
+                programArgs('--quickPlaySingleplayer', project.property('quickPlaySingleplayer').toString())
             }
         }
-
         server {
             server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        gameTestServer {
-            type = 'gameTestServer'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        data {
-            clientData()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-        }
-    }
-
-    mods {
-        "${project.mod_id}" {
-            sourceSet(sourceSets.main)
+            programArgs('--nogui')
         }
     }
 }
@@ -81,31 +54,24 @@ neoForge {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
-    implementation "net.neoforged:neoforge:${project.neo_version}"
-    implementation "maven.modrinth:8BmcQJ2H:2s1O42FX"
-    implementation "maven.modrinth:u6dRKJwZ:hvy9mHtw"
-    implementation "maven.modrinth:nvQzSEkH:dVB8U7Td"
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation "maven.modrinth:8BmcQJ2H:${project.geckolib_modrinth_version}"
+    compileOnly "maven.modrinth:mOgUt4GM:${project.modmenu_modrinth_version}"
 }
 
 tasks.withType(ProcessResources).configureEach {
     def replaceProperties = [
-            minecraft_version: project.minecraft_version,
-            minecraft_version_range: project.minecraft_version_range,
-            neo_version: project.neo_version,
-            neo_version_range: project.neo_version_range,
-            loader_version_range: project.loader_version_range,
-            geckolib_version_range: project.geckolib_version_range,
             mod_id: project.mod_id,
             mod_name: project.mod_name,
             mod_license: project.mod_license,
             mod_version: project.mod_version,
-            mod_authors: project.mod_authors,
-            mod_credits: project.mod_credits,
             mod_description: project.mod_description
     ]
     inputs.properties replaceProperties
 
-    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+    filesMatching(['fabric.mod.json', 'pack.mcmeta']) {
         expand replaceProperties
     }
 }

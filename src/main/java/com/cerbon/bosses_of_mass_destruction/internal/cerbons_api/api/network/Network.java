@@ -3,13 +3,12 @@ package com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.network;
 import com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.network.data.PacketContext;
 import com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.network.data.Side;
 import com.cerbon.bosses_of_mass_destruction.util.BMDConstants;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -68,18 +67,19 @@ public final class Network {
         CLIENT_HANDLERS.put(packetClass, clientHandler);
     }
 
-    public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
+    public static void registerPayloads() {
         for (Entry<?> entry : ENTRIES.values()) {
-            registerEntry(event, entry);
+            registerEntry(entry);
         }
     }
 
-    private static <T> void registerEntry(RegisterPayloadHandlersEvent event, Entry<T> entry) {
-        PayloadRegistrar registrar = event.registrar(entry.wrapperType().id().getNamespace()).optional();
+    private static <T> void registerEntry(Entry<T> entry) {
         if (entry.serverHandler() != null) {
-            registrar.commonToServer(entry.wrapperType(), entry.wrapperCodec(), (payload, ctx) -> {
+            PayloadTypeRegistry.serverboundPlay().register(entry.wrapperType(), entry.wrapperCodec());
+            ServerPlayNetworking.registerGlobalReceiver(entry.wrapperType(), (payload, ctx) -> {
                 try {
-                    if (ctx.player() instanceof ServerPlayer serverPlayer) {
+                    ServerPlayer serverPlayer = ctx.player();
+                    if (serverPlayer != null) {
                         entry.serverHandler().accept(new PacketContext<>(serverPlayer, payload.packet(), Side.SERVER));
                     }
                 } catch (Throwable t) {
@@ -87,7 +87,7 @@ public final class Network {
                 }
             });
         } else {
-            registrar.commonToClient(entry.wrapperType(), entry.wrapperCodec());
+            PayloadTypeRegistry.clientboundPlay().register(entry.wrapperType(), entry.wrapperCodec());
         }
     }
 
@@ -113,8 +113,8 @@ public final class Network {
     @SuppressWarnings("unchecked")
     public static <T> void sendToClient(T packet, ServerPlayer player, boolean ignoreCheck) {
         Entry<T> entry = getEntry((Class<T>) packet.getClass());
-        if (ignoreCheck || player.connection.hasChannel(entry.wrapperType())) {
-            PacketDistributor.sendToPlayer(player, new Wrapper<>(entry.wrapperType(), packet));
+        if (ignoreCheck || ServerPlayNetworking.canSend(player, entry.wrapperType())) {
+            ServerPlayNetworking.send(player, new Wrapper<>(entry.wrapperType(), packet));
         }
     }
 }

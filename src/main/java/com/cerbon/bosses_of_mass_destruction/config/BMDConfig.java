@@ -4,228 +4,28 @@ import com.cerbon.bosses_of_mass_destruction.config.mob.GauntletConfig;
 import com.cerbon.bosses_of_mass_destruction.config.mob.LichConfig;
 import com.cerbon.bosses_of_mass_destruction.config.mob.ObsidilithConfig;
 import com.cerbon.bosses_of_mass_destruction.config.mob.VoidBlossomConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.cerbon.bosses_of_mass_destruction.util.BMDConstants;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 
+/**
+ * Fabric 原生 JSON 配置管理器（零额外前置，完整保留全部 43 项 Boss 与通用参数及范围校验）
+ */
 public class BMDConfig {
     public static final BMDConfig INSTANCE = new BMDConfig();
-    public static final ModConfigSpec SPEC;
-
-    private static final ModConfigSpec.BooleanValue LICH_ETERNAL_NIGHTTIME;
-    private static final ModConfigSpec.IntValue LICH_EXPERIENCE_DROP;
-    private static final ModConfigSpec.DoubleValue LICH_IDLE_HEALING_PER_TICK;
-    private static final ModConfigSpec.DoubleValue LICH_HEALTH;
-    private static final ModConfigSpec.DoubleValue LICH_FLYING_SPEED;
-    private static final ModConfigSpec.DoubleValue LICH_MIN_ATTACK_DISTANCE;
-    private static final ModConfigSpec.DoubleValue LICH_MAX_ATTACK_DISTANCE;
-    private static final ModConfigSpec.DoubleValue LICH_MAX_HEIGHT_ABOVE_TARGET;
-    private static final ModConfigSpec.DoubleValue LICH_MIN_TELEPORT_DISTANCE;
-    private static final ModConfigSpec.DoubleValue LICH_MAX_TELEPORT_DISTANCE;
-    private static final ModConfigSpec.DoubleValue LICH_CLOSE_RANGE_TELEPORT_THRESHOLD;
-    private static final ModConfigSpec.DoubleValue LICH_CLOSE_RANGE_TELEPORT_WEIGHT;
-    private static final ModConfigSpec.ConfigValue<String> LICH_MISSILE_EFFECT_ID;
-    private static final ModConfigSpec.IntValue LICH_MISSILE_EFFECT_DURATION;
-    private static final ModConfigSpec.IntValue LICH_MISSILE_EFFECT_AMPLIFIER;
-    private static final ModConfigSpec.DoubleValue LICH_MISSILE_DAMAGE;
-    private static final ModConfigSpec.DoubleValue LICH_COMET_EXPLOSION_STRENGTH;
-    private static final ModConfigSpec.BooleanValue LICH_COMET_DESTROYS_BLOCKS;
-    private static final ModConfigSpec.BooleanValue LICH_SUMMON_ENABLED;
-    private static final ModConfigSpec.ConfigValue<List<? extends String>> LICH_SUMMON_ENTITIES;
-    private static final ModConfigSpec.IntValue LICH_SUMMON_NUM_KILLS;
-
-    private static final ModConfigSpec.DoubleValue OBSIDILITH_HEALTH;
-    private static final ModConfigSpec.DoubleValue OBSIDILITH_ARMOR;
-    private static final ModConfigSpec.DoubleValue OBSIDILITH_ATTACK;
-    private static final ModConfigSpec.DoubleValue OBSIDILITH_IDLE_HEALING_PER_TICK;
-    private static final ModConfigSpec.IntValue OBSIDILITH_EXPERIENCE_DROP;
-    private static final ModConfigSpec.BooleanValue OBSIDILITH_SPAWN_PILLAR_ON_DEATH;
-    private static final ModConfigSpec.DoubleValue OBSIDILITH_ANVIL_EXPLOSION_STRENGTH;
-
-    private static final ModConfigSpec.DoubleValue GAUNTLET_HEALTH;
-    private static final ModConfigSpec.DoubleValue GAUNTLET_ARMOR;
-    private static final ModConfigSpec.DoubleValue GAUNTLET_ATTACK;
-    private static final ModConfigSpec.DoubleValue GAUNTLET_IDLE_HEALING_PER_TICK;
-    private static final ModConfigSpec.IntValue GAUNTLET_EXPERIENCE_DROP;
-    private static final ModConfigSpec.BooleanValue GAUNTLET_SPAWN_ANCIENT_DEBRIS_ON_DEATH;
-    private static final ModConfigSpec.DoubleValue GAUNTLET_ENERGIZED_PUNCH_EXPLOSION_SIZE;
-    private static final ModConfigSpec.DoubleValue GAUNTLET_NORMAL_PUNCH_EXPLOSION_MULTIPLIER;
-    private static final ModConfigSpec.DoubleValue GAUNTLET_EYE_DAMAGE_MULTIPLIER;
-    private static final ModConfigSpec.DoubleValue GAUNTLET_NON_EYE_DAMAGE_MULTIPLIER;
-
-    private static final ModConfigSpec.DoubleValue VOID_BLOSSOM_HEALTH;
-    private static final ModConfigSpec.DoubleValue VOID_BLOSSOM_ARMOR;
-    private static final ModConfigSpec.DoubleValue VOID_BLOSSOM_ATTACK;
-    private static final ModConfigSpec.DoubleValue VOID_BLOSSOM_IDLE_HEALING_PER_TICK;
-    private static final ModConfigSpec.IntValue VOID_BLOSSOM_EXPERIENCE_DROP;
-
-    private static final ModConfigSpec.IntValue GENERAL_TABLE_OF_ELEVATION_RADIUS;
-
-    static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-
-        builder.translation("text.autoconfig.bosses_of_mass_destruction.category.Lich").push("Lich");
-        LICH_ETERNAL_NIGHTTIME = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.eternalNighttime")
-                .define("eternalNighttime", true);
-        LICH_EXPERIENCE_DROP = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.experienceDrop")
-                .defineInRange("experienceDrop", 1500, 0, 10000);
-        LICH_IDLE_HEALING_PER_TICK = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.idleHealingPerTick")
-                .defineInRange("idleHealingPerTick", 0.2, 0.0, 10000.0);
-        LICH_HEALTH = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.health")
-                .defineInRange("health", 300.0, 1.0, 1000000.0);
-        LICH_FLYING_SPEED = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.flyingSpeed")
-                .defineInRange("flyingSpeed", 2.4, 0.1, 20.0);
-        LICH_MIN_ATTACK_DISTANCE = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.minAttackDistance")
-                .defineInRange("minAttackDistance", 3.0, 0.0, 64.0);
-        LICH_MAX_ATTACK_DISTANCE = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxAttackDistance")
-                .defineInRange("maxAttackDistance", 12.0, 1.0, 128.0);
-        LICH_MAX_HEIGHT_ABOVE_TARGET = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxHeightAboveTarget")
-                .defineInRange("maxHeightAboveTarget", 3.5, 0.5, 64.0);
-        LICH_MIN_TELEPORT_DISTANCE = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.minTeleportDistance")
-                .defineInRange("minTeleportDistance", 8.0, 1.0, 64.0);
-        LICH_MAX_TELEPORT_DISTANCE = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.maxTeleportDistance")
-                .defineInRange("maxTeleportDistance", 14.0, 2.0, 128.0);
-        LICH_CLOSE_RANGE_TELEPORT_THRESHOLD = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.closeRangeTeleportThreshold")
-                .defineInRange("closeRangeTeleportThreshold", 2.0, 0.0, 32.0);
-        LICH_CLOSE_RANGE_TELEPORT_WEIGHT = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.closeRangeTeleportWeight")
-                .defineInRange("closeRangeTeleportWeight", 1.5, 0.0, 64.0);
-
-        builder.translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.missile").push("missile");
-        LICH_MISSILE_EFFECT_ID = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.missile.mobEffectId")
-                .define("mobEffectId", "minecraft:slowness", o -> o instanceof String s && !s.isBlank());
-        LICH_MISSILE_EFFECT_DURATION = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.missile.mobEffectDuration")
-                .defineInRange("mobEffectDuration", 100, 0, 1000);
-        LICH_MISSILE_EFFECT_AMPLIFIER = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.missile.mobEffectAmplifier")
-                .defineInRange("mobEffectAmplifier", 2, 0, 4);
-        LICH_MISSILE_DAMAGE = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.missile.damage")
-                .defineInRange("damage", 9.0, 0.0, 100000.0);
-        builder.pop();
-
-        builder.translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.comet").push("comet");
-        LICH_COMET_EXPLOSION_STRENGTH = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.comet.explosionStrength")
-                .defineInRange("explosionStrength", 4.0, 0.0, 100.0);
-        LICH_COMET_DESTROYS_BLOCKS = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.comet.destroysBlocks")
-                .define("destroysBlocks", false);
-        builder.pop();
-
-        builder.translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.summonMechanic").push("summonMechanic");
-        LICH_SUMMON_ENABLED = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.summonMechanic.isEnabled")
-                .define("isEnabled", true);
-        LICH_SUMMON_ENTITIES = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.summonMechanic.entitiesThatCountToSummonCounter")
-                .defineListAllowEmpty("entitiesThatCountToSummonCounter", LichConfig.DEFAULT_SUMMON_ENTITIES, () -> "minecraft:zombie", o -> o instanceof String s && !s.isBlank());
-        LICH_SUMMON_NUM_KILLS = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.lichConfig.summonMechanic.numEntitiesKilledToDropSoulStar")
-                .defineInRange("numEntitiesKilledToDropSoulStar", 50, 1, 1000);
-        builder.pop();
-        builder.pop();
-
-        builder.translation("text.autoconfig.bosses_of_mass_destruction.category.Obsidilith").push("Obsidilith");
-        OBSIDILITH_HEALTH = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.obsidilithConfig.health")
-                .defineInRange("health", 300.0, 1.0, 1000000.0);
-        OBSIDILITH_ARMOR = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.obsidilithConfig.armor")
-                .defineInRange("armor", 14.0, 0.0, 1000.0);
-        OBSIDILITH_ATTACK = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.obsidilithConfig.attack")
-                .defineInRange("attack", 16.0, 0.0, 100000.0);
-        OBSIDILITH_IDLE_HEALING_PER_TICK = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.obsidilithConfig.idleHealingPerTick")
-                .defineInRange("idleHealingPerTick", 0.5, 0.0, 10000.0);
-        OBSIDILITH_EXPERIENCE_DROP = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.obsidilithConfig.experienceDrop")
-                .defineInRange("experienceDrop", 1000, 0, 10000);
-        OBSIDILITH_SPAWN_PILLAR_ON_DEATH = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.obsidilithConfig.spawnPillarOnDeath")
-                .define("spawnPillarOnDeath", true);
-        OBSIDILITH_ANVIL_EXPLOSION_STRENGTH = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.obsidilithConfig.anvilAttackExplosionStrength")
-                .defineInRange("anvilAttackExplosionStrength", 4.0, 0.0, 100.0);
-        builder.pop();
-
-        builder.translation("text.autoconfig.bosses_of_mass_destruction.category.Gauntlet").push("Gauntlet");
-        GAUNTLET_HEALTH = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.health")
-                .defineInRange("health", 250.0, 1.0, 1000000.0);
-        GAUNTLET_ARMOR = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.armor")
-                .defineInRange("armor", 8.0, 0.0, 1000.0);
-        GAUNTLET_ATTACK = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.attack")
-                .defineInRange("attack", 16.0, 0.0, 100000.0);
-        GAUNTLET_IDLE_HEALING_PER_TICK = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.idleHealingPerTick")
-                .defineInRange("idleHealingPerTick", 0.5, 0.0, 10000.0);
-        GAUNTLET_EXPERIENCE_DROP = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.experienceDrop")
-                .defineInRange("experienceDrop", 1000, 0, 10000);
-        GAUNTLET_SPAWN_ANCIENT_DEBRIS_ON_DEATH = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.spawnAncientDebrisOnDeath")
-                .define("spawnAncientDebrisOnDeath", true);
-        GAUNTLET_ENERGIZED_PUNCH_EXPLOSION_SIZE = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.energizedPunchExplosionSize")
-                .defineInRange("energizedPunchExplosionSize", 4.5, 0.0, 100.0);
-        GAUNTLET_NORMAL_PUNCH_EXPLOSION_MULTIPLIER = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.normalPunchExplosionMultiplier")
-                .defineInRange("normalPunchExplosionMultiplier", 1.5, 0.0, 100.0);
-        GAUNTLET_EYE_DAMAGE_MULTIPLIER = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.eyeDamageMultiplier")
-                .defineInRange("eyeDamageMultiplier", 2.0, 0.0, 100.0);
-        GAUNTLET_NON_EYE_DAMAGE_MULTIPLIER = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.gauntletConfig.nonEyeDamageMultiplier")
-                .defineInRange("nonEyeDamageMultiplier", 0.5, 0.0, 100.0);
-        builder.pop();
-
-        builder.translation("text.autoconfig.bosses_of_mass_destruction.category.VoidBlossom").push("VoidBlossom");
-        VOID_BLOSSOM_HEALTH = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.voidBlossomConfig.health")
-                .defineInRange("health", 350.0, 1.0, 1000000.0);
-        VOID_BLOSSOM_ARMOR = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.voidBlossomConfig.armor")
-                .defineInRange("armor", 4.0, 0.0, 1000.0);
-        VOID_BLOSSOM_ATTACK = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.voidBlossomConfig.attack")
-                .defineInRange("attack", 12.0, 0.0, 100000.0);
-        VOID_BLOSSOM_IDLE_HEALING_PER_TICK = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.voidBlossomConfig.idleHealingPerTick")
-                .defineInRange("idleHealingPerTick", 0.5, 0.0, 10000.0);
-        VOID_BLOSSOM_EXPERIENCE_DROP = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.voidBlossomConfig.experienceDrop")
-                .defineInRange("experienceDrop", 1000, 0, 10000);
-        builder.pop();
-
-        builder.translation("text.autoconfig.bosses_of_mass_destruction.category.General").push("General");
-        GENERAL_TABLE_OF_ELEVATION_RADIUS = builder
-                .translation("text.autoconfig.bosses_of_mass_destruction.option.generalConfig.tableOfElevationRadius")
-                .defineInRange("tableOfElevationRadius", 3, 1, 32);
-        builder.pop();
-
-        SPEC = builder.build();
-        INSTANCE.postInit();
-    }
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static final String FILE_NAME = BMDConstants.MOD_ID + ".json";
 
     public LichConfig lichConfig = new LichConfig();
     public ObsidilithConfig obsidilithConfig = new ObsidilithConfig();
@@ -233,81 +33,216 @@ public class BMDConfig {
     public VoidBlossomConfig voidBlossomConfig = new VoidBlossomConfig();
     public GeneralConfig generalConfig = new GeneralConfig();
 
+    static {
+        INSTANCE.postInit();
+    }
+
+    public static Path getConfigPath() {
+        return FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
+    }
+
+    /**
+     * 从配置文件读取并原地同步到 INSTANCE（不替换子配置对象引用，保证既有实体与计数器实时生效）
+     */
+    public static void load() {
+        Path path = getConfigPath();
+        if (Files.exists(path)) {
+            try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+                BMDConfig loaded = GSON.fromJson(reader, BMDConfig.class);
+                if (loaded != null) {
+                    applyFrom(loaded);
+                }
+            } catch (Exception e) {
+                BMDConstants.LOGGER.error("Failed to load config file {}, falling back to defaults", path, e);
+            }
+        }
+        INSTANCE.clampAndNormalize();
+        save();
+    }
+
+    /**
+     * 归一化并写回 JSON 配置文件，确保新增配置项自动补全到磁盘
+     */
+    public static void save() {
+        INSTANCE.clampAndNormalize();
+        Path path = getConfigPath();
+        try {
+            Files.createDirectories(path.getParent());
+            try (Writer writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+                GSON.toJson(INSTANCE, writer);
+            }
+        } catch (IOException e) {
+            BMDConstants.LOGGER.error("Failed to save config file {}", path, e);
+        }
+    }
+
+    /**
+     * 将全部配置恢复为默认值并写回磁盘
+     */
+    public static void resetDefaults() {
+        applyFrom(new BMDConfig());
+        save();
+    }
+
+    private static void applyFrom(BMDConfig src) {
+        BMDConfig dst = INSTANCE;
+
+        if (src.lichConfig != null) {
+            dst.lichConfig.eternalNighttime = src.lichConfig.eternalNighttime;
+            dst.lichConfig.experienceDrop = src.lichConfig.experienceDrop;
+            dst.lichConfig.idleHealingPerTick = src.lichConfig.idleHealingPerTick;
+            dst.lichConfig.health = src.lichConfig.health;
+            dst.lichConfig.flyingSpeed = src.lichConfig.flyingSpeed;
+            dst.lichConfig.minAttackDistance = src.lichConfig.minAttackDistance;
+            dst.lichConfig.maxAttackDistance = src.lichConfig.maxAttackDistance;
+            dst.lichConfig.maxHeightAboveTarget = src.lichConfig.maxHeightAboveTarget;
+            dst.lichConfig.minTeleportDistance = src.lichConfig.minTeleportDistance;
+            dst.lichConfig.maxTeleportDistance = src.lichConfig.maxTeleportDistance;
+            dst.lichConfig.closeRangeTeleportThreshold = src.lichConfig.closeRangeTeleportThreshold;
+            dst.lichConfig.closeRangeTeleportWeight = src.lichConfig.closeRangeTeleportWeight;
+            if (src.lichConfig.missile != null) {
+                dst.lichConfig.missile.mobEffectId = src.lichConfig.missile.mobEffectId;
+                dst.lichConfig.missile.mobEffectDuration = src.lichConfig.missile.mobEffectDuration;
+                dst.lichConfig.missile.mobEffectAmplifier = src.lichConfig.missile.mobEffectAmplifier;
+                dst.lichConfig.missile.damage = src.lichConfig.missile.damage;
+            }
+            if (src.lichConfig.comet != null) {
+                dst.lichConfig.comet.explosionStrength = src.lichConfig.comet.explosionStrength;
+                dst.lichConfig.comet.destroysBlocks = src.lichConfig.comet.destroysBlocks;
+            }
+            if (src.lichConfig.summonMechanic != null) {
+                dst.lichConfig.summonMechanic.isEnabled = src.lichConfig.summonMechanic.isEnabled;
+                dst.lichConfig.summonMechanic.entitiesThatCountToSummonCounter = src.lichConfig.summonMechanic.entitiesThatCountToSummonCounter;
+                dst.lichConfig.summonMechanic.numEntitiesKilledToDropSoulStar = src.lichConfig.summonMechanic.numEntitiesKilledToDropSoulStar;
+            }
+        }
+
+        if (src.obsidilithConfig != null) {
+            dst.obsidilithConfig.health = src.obsidilithConfig.health;
+            dst.obsidilithConfig.armor = src.obsidilithConfig.armor;
+            dst.obsidilithConfig.attack = src.obsidilithConfig.attack;
+            dst.obsidilithConfig.idleHealingPerTick = src.obsidilithConfig.idleHealingPerTick;
+            dst.obsidilithConfig.experienceDrop = src.obsidilithConfig.experienceDrop;
+            dst.obsidilithConfig.spawnPillarOnDeath = src.obsidilithConfig.spawnPillarOnDeath;
+            dst.obsidilithConfig.anvilAttackExplosionStrength = src.obsidilithConfig.anvilAttackExplosionStrength;
+        }
+
+        if (src.gauntletConfig != null) {
+            dst.gauntletConfig.health = src.gauntletConfig.health;
+            dst.gauntletConfig.armor = src.gauntletConfig.armor;
+            dst.gauntletConfig.attack = src.gauntletConfig.attack;
+            dst.gauntletConfig.idleHealingPerTick = src.gauntletConfig.idleHealingPerTick;
+            dst.gauntletConfig.experienceDrop = src.gauntletConfig.experienceDrop;
+            dst.gauntletConfig.spawnAncientDebrisOnDeath = src.gauntletConfig.spawnAncientDebrisOnDeath;
+            dst.gauntletConfig.energizedPunchExplosionSize = src.gauntletConfig.energizedPunchExplosionSize;
+            dst.gauntletConfig.normalPunchExplosionMultiplier = src.gauntletConfig.normalPunchExplosionMultiplier;
+            dst.gauntletConfig.eyeDamageMultiplier = src.gauntletConfig.eyeDamageMultiplier;
+            dst.gauntletConfig.nonEyeDamageMultiplier = src.gauntletConfig.nonEyeDamageMultiplier;
+        }
+
+        if (src.voidBlossomConfig != null) {
+            dst.voidBlossomConfig.health = src.voidBlossomConfig.health;
+            dst.voidBlossomConfig.armor = src.voidBlossomConfig.armor;
+            dst.voidBlossomConfig.attack = src.voidBlossomConfig.attack;
+            dst.voidBlossomConfig.idleHealingPerTick = src.voidBlossomConfig.idleHealingPerTick;
+            dst.voidBlossomConfig.experienceDrop = src.voidBlossomConfig.experienceDrop;
+        }
+
+        if (src.generalConfig != null) {
+            dst.generalConfig.tableOfElevationRadius = src.generalConfig.tableOfElevationRadius;
+        }
+    }
+
+    public void clampAndNormalize() {
+        if (lichConfig == null) lichConfig = new LichConfig();
+        if (lichConfig.missile == null) lichConfig.missile = new LichConfig.Missile();
+        if (lichConfig.comet == null) lichConfig.comet = new LichConfig.Comet();
+        if (lichConfig.summonMechanic == null) lichConfig.summonMechanic = new LichConfig.SummonMechanic();
+        if (obsidilithConfig == null) obsidilithConfig = new ObsidilithConfig();
+        if (gauntletConfig == null) gauntletConfig = new GauntletConfig();
+        if (voidBlossomConfig == null) voidBlossomConfig = new VoidBlossomConfig();
+        if (generalConfig == null) generalConfig = new GeneralConfig();
+
+        lichConfig.experienceDrop = clampInt(lichConfig.experienceDrop, 0, 10000);
+        lichConfig.idleHealingPerTick = clampFloat(lichConfig.idleHealingPerTick, 0.0f, 10000.0f);
+        lichConfig.health = clampDouble(lichConfig.health, 1.0, 1000000.0);
+        lichConfig.flyingSpeed = clampDouble(lichConfig.flyingSpeed, 0.1, 20.0);
+        lichConfig.minAttackDistance = clampDouble(lichConfig.minAttackDistance, 0.0, 64.0);
+        lichConfig.maxAttackDistance = Math.max(lichConfig.minAttackDistance + 1.0, clampDouble(lichConfig.maxAttackDistance, 1.0, 128.0));
+        lichConfig.maxHeightAboveTarget = clampDouble(lichConfig.maxHeightAboveTarget, 0.5, 64.0);
+        lichConfig.minTeleportDistance = clampDouble(lichConfig.minTeleportDistance, 1.0, 64.0);
+        lichConfig.maxTeleportDistance = Math.max(lichConfig.minTeleportDistance + 1.0, clampDouble(lichConfig.maxTeleportDistance, 2.0, 128.0));
+        lichConfig.closeRangeTeleportThreshold = clampDouble(lichConfig.closeRangeTeleportThreshold, 0.0, 32.0);
+        lichConfig.closeRangeTeleportWeight = clampDouble(lichConfig.closeRangeTeleportWeight, 0.0, 64.0);
+
+        if (lichConfig.missile.mobEffectId == null || lichConfig.missile.mobEffectId.isBlank()) {
+            lichConfig.missile.mobEffectId = "minecraft:slowness";
+        }
+        lichConfig.missile.mobEffectDuration = clampInt(lichConfig.missile.mobEffectDuration, 0, 1000);
+        lichConfig.missile.mobEffectAmplifier = clampInt(lichConfig.missile.mobEffectAmplifier, 0, 4);
+        lichConfig.missile.damage = clampDouble(lichConfig.missile.damage, 0.0, 100000.0);
+
+        lichConfig.comet.explosionStrength = clampFloat(lichConfig.comet.explosionStrength, 0.0f, 100.0f);
+        lichConfig.summonMechanic.numEntitiesKilledToDropSoulStar = clampInt(lichConfig.summonMechanic.numEntitiesKilledToDropSoulStar, 1, 1000);
+
+        obsidilithConfig.health = clampDouble(obsidilithConfig.health, 1.0, 1000000.0);
+        obsidilithConfig.armor = clampDouble(obsidilithConfig.armor, 0.0, 1000.0);
+        obsidilithConfig.attack = clampDouble(obsidilithConfig.attack, 0.0, 100000.0);
+        obsidilithConfig.idleHealingPerTick = clampFloat(obsidilithConfig.idleHealingPerTick, 0.0f, 10000.0f);
+        obsidilithConfig.experienceDrop = clampInt(obsidilithConfig.experienceDrop, 0, 10000);
+        obsidilithConfig.anvilAttackExplosionStrength = clampFloat(obsidilithConfig.anvilAttackExplosionStrength, 0.0f, 100.0f);
+
+        gauntletConfig.health = clampDouble(gauntletConfig.health, 1.0, 1000000.0);
+        gauntletConfig.armor = clampDouble(gauntletConfig.armor, 0.0, 1000.0);
+        gauntletConfig.attack = clampDouble(gauntletConfig.attack, 0.0, 100000.0);
+        gauntletConfig.idleHealingPerTick = clampFloat(gauntletConfig.idleHealingPerTick, 0.0f, 10000.0f);
+        gauntletConfig.experienceDrop = clampInt(gauntletConfig.experienceDrop, 0, 10000);
+        gauntletConfig.energizedPunchExplosionSize = clampDouble(gauntletConfig.energizedPunchExplosionSize, 0.0, 100.0);
+        gauntletConfig.normalPunchExplosionMultiplier = clampDouble(gauntletConfig.normalPunchExplosionMultiplier, 0.0, 100.0);
+        gauntletConfig.eyeDamageMultiplier = clampDouble(gauntletConfig.eyeDamageMultiplier, 0.0, 100.0);
+        gauntletConfig.nonEyeDamageMultiplier = clampDouble(gauntletConfig.nonEyeDamageMultiplier, 0.0, 100.0);
+
+        voidBlossomConfig.health = clampDouble(voidBlossomConfig.health, 1.0, 1000000.0);
+        voidBlossomConfig.armor = clampDouble(voidBlossomConfig.armor, 0.0, 1000.0);
+        voidBlossomConfig.attack = clampDouble(voidBlossomConfig.attack, 0.0, 100000.0);
+        voidBlossomConfig.idleHealingPerTick = clampFloat(voidBlossomConfig.idleHealingPerTick, 0.0f, 10000.0f);
+        voidBlossomConfig.experienceDrop = clampInt(voidBlossomConfig.experienceDrop, 0, 10000);
+
+        generalConfig.tableOfElevationRadius = clampInt(generalConfig.tableOfElevationRadius, 1, 32);
+
+        postInit();
+    }
+
     public void postInit() {
         List<String> entities = lichConfig.summonMechanic.entitiesThatCountToSummonCounter;
         if (entities == null) {
             lichConfig.summonMechanic.entitiesThatCountToSummonCounter = new ArrayList<>(LichConfig.DEFAULT_SUMMON_ENTITIES);
         } else {
-            lichConfig.summonMechanic.entitiesThatCountToSummonCounter = new ArrayList<>(new LinkedHashSet<>(entities));
+            LinkedHashSet<String> cleaned = new LinkedHashSet<>();
+            for (String entry : entities) {
+                if (entry != null && !entry.isBlank()) {
+                    cleaned.add(entry.trim());
+                }
+            }
+            lichConfig.summonMechanic.entitiesThatCountToSummonCounter = new ArrayList<>(cleaned);
         }
     }
 
-    public static void sync() {
-        if (!SPEC.isLoaded()) {
-            return;
-        }
-        BMDConfig cfg = INSTANCE;
-
-        cfg.lichConfig.eternalNighttime = LICH_ETERNAL_NIGHTTIME.get();
-        cfg.lichConfig.experienceDrop = LICH_EXPERIENCE_DROP.get();
-        cfg.lichConfig.idleHealingPerTick = LICH_IDLE_HEALING_PER_TICK.get().floatValue();
-        cfg.lichConfig.health = LICH_HEALTH.get();
-        cfg.lichConfig.flyingSpeed = LICH_FLYING_SPEED.get();
-        cfg.lichConfig.minAttackDistance = LICH_MIN_ATTACK_DISTANCE.get();
-        cfg.lichConfig.maxAttackDistance = Math.max(cfg.lichConfig.minAttackDistance + 1.0, LICH_MAX_ATTACK_DISTANCE.get());
-        cfg.lichConfig.maxHeightAboveTarget = LICH_MAX_HEIGHT_ABOVE_TARGET.get();
-        cfg.lichConfig.minTeleportDistance = LICH_MIN_TELEPORT_DISTANCE.get();
-        cfg.lichConfig.maxTeleportDistance = Math.max(cfg.lichConfig.minTeleportDistance + 1.0, LICH_MAX_TELEPORT_DISTANCE.get());
-        cfg.lichConfig.closeRangeTeleportThreshold = LICH_CLOSE_RANGE_TELEPORT_THRESHOLD.get();
-        cfg.lichConfig.closeRangeTeleportWeight = LICH_CLOSE_RANGE_TELEPORT_WEIGHT.get();
-        cfg.lichConfig.missile.mobEffectId = LICH_MISSILE_EFFECT_ID.get();
-        cfg.lichConfig.missile.mobEffectDuration = LICH_MISSILE_EFFECT_DURATION.get();
-        cfg.lichConfig.missile.mobEffectAmplifier = LICH_MISSILE_EFFECT_AMPLIFIER.get();
-        cfg.lichConfig.missile.damage = LICH_MISSILE_DAMAGE.get();
-        cfg.lichConfig.comet.explosionStrength = LICH_COMET_EXPLOSION_STRENGTH.get().floatValue();
-        cfg.lichConfig.comet.destroysBlocks = LICH_COMET_DESTROYS_BLOCKS.get();
-        cfg.lichConfig.summonMechanic.isEnabled = LICH_SUMMON_ENABLED.get();
-        cfg.lichConfig.summonMechanic.entitiesThatCountToSummonCounter = new ArrayList<>(new LinkedHashSet<>(LICH_SUMMON_ENTITIES.get()));
-        cfg.lichConfig.summonMechanic.numEntitiesKilledToDropSoulStar = LICH_SUMMON_NUM_KILLS.get();
-
-        cfg.obsidilithConfig.health = OBSIDILITH_HEALTH.get();
-        cfg.obsidilithConfig.armor = OBSIDILITH_ARMOR.get();
-        cfg.obsidilithConfig.attack = OBSIDILITH_ATTACK.get();
-        cfg.obsidilithConfig.idleHealingPerTick = OBSIDILITH_IDLE_HEALING_PER_TICK.get().floatValue();
-        cfg.obsidilithConfig.experienceDrop = OBSIDILITH_EXPERIENCE_DROP.get();
-        cfg.obsidilithConfig.spawnPillarOnDeath = OBSIDILITH_SPAWN_PILLAR_ON_DEATH.get();
-        cfg.obsidilithConfig.anvilAttackExplosionStrength = OBSIDILITH_ANVIL_EXPLOSION_STRENGTH.get().floatValue();
-
-        cfg.gauntletConfig.health = GAUNTLET_HEALTH.get();
-        cfg.gauntletConfig.armor = GAUNTLET_ARMOR.get();
-        cfg.gauntletConfig.attack = GAUNTLET_ATTACK.get();
-        cfg.gauntletConfig.idleHealingPerTick = GAUNTLET_IDLE_HEALING_PER_TICK.get().floatValue();
-        cfg.gauntletConfig.experienceDrop = GAUNTLET_EXPERIENCE_DROP.get();
-        cfg.gauntletConfig.spawnAncientDebrisOnDeath = GAUNTLET_SPAWN_ANCIENT_DEBRIS_ON_DEATH.get();
-        cfg.gauntletConfig.energizedPunchExplosionSize = GAUNTLET_ENERGIZED_PUNCH_EXPLOSION_SIZE.get();
-        cfg.gauntletConfig.normalPunchExplosionMultiplier = GAUNTLET_NORMAL_PUNCH_EXPLOSION_MULTIPLIER.get();
-        cfg.gauntletConfig.eyeDamageMultiplier = GAUNTLET_EYE_DAMAGE_MULTIPLIER.get();
-        cfg.gauntletConfig.nonEyeDamageMultiplier = GAUNTLET_NON_EYE_DAMAGE_MULTIPLIER.get();
-
-        cfg.voidBlossomConfig.health = VOID_BLOSSOM_HEALTH.get();
-        cfg.voidBlossomConfig.armor = VOID_BLOSSOM_ARMOR.get();
-        cfg.voidBlossomConfig.attack = VOID_BLOSSOM_ATTACK.get();
-        cfg.voidBlossomConfig.idleHealingPerTick = VOID_BLOSSOM_IDLE_HEALING_PER_TICK.get().floatValue();
-        cfg.voidBlossomConfig.experienceDrop = VOID_BLOSSOM_EXPERIENCE_DROP.get();
-
-        cfg.generalConfig.tableOfElevationRadius = GENERAL_TABLE_OF_ELEVATION_RADIUS.get();
-        cfg.postInit();
+    private static int clampInt(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
     }
 
-    public static void onConfigLoading(ModConfigEvent.Loading event) {
-        if (event.getConfig().getSpec() == SPEC) {
-            sync();
+    private static double clampDouble(double value, double min, double max) {
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            return min;
         }
+        return Math.max(min, Math.min(max, value));
     }
 
-    public static void onConfigReloading(ModConfigEvent.Reloading event) {
-        if (event.getConfig().getSpec() == SPEC) {
-            sync();
+    private static float clampFloat(float value, float min, float max) {
+        if (Float.isNaN(value) || Float.isInfinite(value)) {
+            return min;
         }
+        return Math.max(min, Math.min(max, value));
     }
 }

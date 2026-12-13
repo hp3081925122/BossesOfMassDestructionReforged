@@ -114,7 +114,7 @@ public class SimpleLivingGeoRenderer<T extends Entity & GeoAnimatable> extends G
         float yaw = renderState.getOrDefaultGeckolibData(BMDDataTickets.ENTITY_YAW, 0.0f);
         poseStack.pushPose();
         if (renderer != null && entity != null) {
-            renderer.render(entity, yaw, renderState.partialTick, poseStack, renderTasks, renderState.lightCoords, cameraState);
+            renderer.render(entity, yaw, renderState.getPartialTick(), poseStack, renderTasks, renderState.lightCoords, cameraState);
         }
         super.submit(renderState, poseStack, renderTasks, cameraState);
         poseStack.popPose();

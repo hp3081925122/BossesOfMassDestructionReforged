@@ -14,7 +14,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import net.neoforged.bus.api.IEventBus;
 
 public class BMDStructures {
     public static final ResourcefulRegistry<StructurePieceType> STRUCTURE_PIECES =
@@ -35,9 +34,9 @@ public class BMDStructures {
     public static final TagKey<Structure> SOUL_STAR_STRUCTURE_KEY = TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "soul_star_target"));
     public static final TagKey<Structure> VOID_LILY_STRUCTURE_KEY = TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "void_lily_target"));
 
-    public static void register(IEventBus eventBus) {
-        STRUCTURE_TYPES.register(eventBus);
-        STRUCTURE_PIECES.register(eventBus);
+    public static void register() {
+        STRUCTURE_TYPES.register();
+        STRUCTURE_PIECES.register();
     }
 
     private static class StructureFactories {

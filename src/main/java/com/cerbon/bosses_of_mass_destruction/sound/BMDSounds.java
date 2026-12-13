@@ -7,7 +7,6 @@ import com.cerbon.bosses_of_mass_destruction.util.BMDConstants;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.bus.api.IEventBus;
 
 public class BMDSounds {
     public static final ResourcefulRegistry<SoundEvent> SOUND_EVENTS = ResourcefulRegistries.create(BuiltInRegistries.SOUND_EVENT, BMDConstants.MOD_ID);
@@ -66,7 +65,7 @@ public class BMDSounds {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
     }
 
-    public static void register(IEventBus eventBus) {
-        SOUND_EVENTS.register(eventBus);
+    public static void register() {
+        SOUND_EVENTS.register();
     }
 }

@@ -48,9 +48,8 @@ public abstract class BaseEntity extends PathfinderMob implements GeoEntity {
 
     public void ensureConfigAttributesApplied() {
         if (!level().isClientSide()) {
-            if (!configAttributesApplied && !getPersistentData().getBooleanOr(BMDBossAttributeApplier.NBT_KEY, false)) {
+            if (!configAttributesApplied) {
                 configAttributesApplied = true;
-                getPersistentData().putBoolean(BMDBossAttributeApplier.NBT_KEY, true);
                 BMDBossAttributeApplier.applyOnce(this);
             } else {
                 markConfigAttributesApplied();
@@ -60,7 +59,6 @@ public abstract class BaseEntity extends PathfinderMob implements GeoEntity {
 
     public void markConfigAttributesApplied() {
         configAttributesApplied = true;
-        getPersistentData().putBoolean(BMDBossAttributeApplier.NBT_KEY, true);
     }
 
     @Override
@@ -150,7 +148,6 @@ public abstract class BaseEntity extends PathfinderMob implements GeoEntity {
     public void readAdditionalSaveData(@NotNull ValueInput input) {
         super.readAdditionalSaveData(input);
         if (input.getBooleanOr(BMDBossAttributeApplier.NBT_KEY, false)
-                || getPersistentData().getBooleanOr(BMDBossAttributeApplier.NBT_KEY, false)
                 || input.childrenList("attributes").isPresent()) {
             markConfigAttributesApplied();
         }

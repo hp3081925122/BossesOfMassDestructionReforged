@@ -15,7 +15,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.neoforged.bus.api.IEventBus;
 
 import java.util.List;
 
@@ -107,7 +106,7 @@ public class BMDItems {
                     List.of("block.bosses_of_mass_destruction.void_lily.tooltip"),
                     ChatFormatting.DARK_GRAY));
 
-    public static void register(IEventBus eventBus) {
-        ITEMS.register(eventBus);
+    public static void register() {
+        ITEMS.register();
     }
 }

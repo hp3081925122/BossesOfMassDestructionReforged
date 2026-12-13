@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "barribob",
+    "CerbonXD",
+    "HP"
+  ],
+  "contributors": [
+    "barribob (Original Author)",
+    "CerbonXD (1.21 NeoForge Port)"
+  ],
+  "license": "${mod_license}",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.cerbon.bosses_of_mass_destruction.BossesOfMassDestruction"
+    ],
+    "client": [
+      "com.cerbon.bosses_of_mass_destruction.client.BMDClient"
+    ],
+    "modmenu": [
+      "com.cerbon.bosses_of_mass_destruction.client.config.BMDModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "bosses_of_mass_destruction.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.0.1",
+    "minecraft": ">=26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "geckolib": ">=0.0.1"
+  }
+}

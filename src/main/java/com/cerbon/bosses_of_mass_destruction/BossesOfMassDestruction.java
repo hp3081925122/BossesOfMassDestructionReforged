@@ -17,32 +17,26 @@ import com.cerbon.bosses_of_mass_destruction.particle.BMDParticles;
 import com.cerbon.bosses_of_mass_destruction.sound.BMDSounds;
 import com.cerbon.bosses_of_mass_destruction.structure.BMDStructures;
 import com.cerbon.bosses_of_mass_destruction.util.BMDConstants;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
-@Mod(BossesOfMassDestruction.MOD_ID)
-public final class BossesOfMassDestruction {
+public final class BossesOfMassDestruction implements ModInitializer {
     public static final String MOD_ID = BMDConstants.MOD_ID;
 
-    public BossesOfMassDestruction(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.LOCAL, BMDConfig.SPEC);
-        modEventBus.addListener(BMDConfig::onConfigLoading);
-        modEventBus.addListener(BMDConfig::onConfigReloading);
+    @Override
+    public void onInitialize() {
+        BMDConfig.load();
 
-        BMDAttachments.register(modEventBus);
-        BMDSounds.register(modEventBus);
-        BMDParticles.register(modEventBus);
-        BMDBlocks.register(modEventBus);
-        BMDBlockEntities.register(modEventBus);
-        BMDItems.register(modEventBus);
-        BMDCreativeModeTabs.register(modEventBus);
-        BMDStructures.register(modEventBus);
-        BMDEntities.register(modEventBus);
-        BMDModEvents.register(modEventBus);
+        BMDAttachments.register();
+        BMDSounds.register();
+        BMDParticles.register();
+        BMDBlocks.register();
+        BMDBlockEntities.register();
+        BMDItems.register();
+        BMDCreativeModeTabs.register();
+        BMDStructures.register();
+        BMDEntities.register();
+        BMDModEvents.register();
 
         Network.registerPacket(
                 MultipartEntityInteractionC2SPacket.type(),
@@ -51,9 +45,9 @@ public final class BossesOfMassDestruction {
                 MultipartEntityInteractionC2SPacket::handle
         );
         BMDPackets.register();
-        modEventBus.addListener(Network::onRegisterPayloads);
+        Network.registerPayloads();
 
         BMDEvents.register();
-        NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post event) -> LevelEventScheduler.get(event.getLevel()).updateEvents());
+        ServerTickEvents.END_LEVEL_TICK.register(level -> LevelEventScheduler.get(level).updateEvents());
     }
 }

@@ -1,7 +1,6 @@
 package com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.registry;
 
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.bus.api.IEventBus;
 
 import java.util.Collection;
 import java.util.function.Function;
@@ -23,5 +22,5 @@ public interface ResourcefulRegistry<T> {
         return stream().map(RegistryEntry::get);
     }
 
-    void register(IEventBus eventBus);
+    void register();
 }

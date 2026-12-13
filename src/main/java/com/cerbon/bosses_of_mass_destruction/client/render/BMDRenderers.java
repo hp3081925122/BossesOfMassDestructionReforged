@@ -26,17 +26,18 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class BMDRenderers {
     private BMDRenderers() {
     }
 
-    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    public static void register() {
         PauseAnimationTimer pauseSecondTimer = new PauseAnimationTimer(Blaze3D::getTime, () -> Minecraft.getInstance().isPaused());
 
-        event.registerBlockEntityRenderer(BMDBlockEntities.LEVITATION_BLOCK_ENTITY.get(), context ->
+        BlockEntityRendererRegistry.register(BMDBlockEntities.LEVITATION_BLOCK_ENTITY.get(), context ->
                 new BMDBlockEntityRenderer<>(
                         context,
                         new GeoModel<>(
@@ -50,7 +51,7 @@ public final class BMDRenderers {
                 )
         );
 
-        event.registerEntityRenderer(BMDEntities.LICH.get(), context -> {
+        EntityRendererRegistry.register(BMDEntities.LICH.get(), context -> {
             Identifier texture = Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "textures/entity/lich.png");
             return new SimpleLivingGeoRenderer<>(
                     context,
@@ -71,7 +72,7 @@ public final class BMDRenderers {
             );
         });
 
-        event.registerEntityRenderer(BMDEntities.OBSIDILITH.get(), context -> {
+        EntityRendererRegistry.register(BMDEntities.OBSIDILITH.get(), context -> {
             ObsidilithBoneLight runeColorHandler = new ObsidilithBoneLight();
             GeoModel<ObsidilithEntity> modelProvider = new GeoModel<>(
                     entity -> Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "obsidilith"),
@@ -94,7 +95,7 @@ public final class BMDRenderers {
             );
         });
 
-        event.registerEntityRenderer(BMDEntities.COMET.get(), context ->
+        EntityRendererRegistry.register(BMDEntities.COMET.get(), context ->
                 new SimpleLivingGeoRenderer<>(
                         context,
                         new GeoModel<>(
@@ -117,14 +118,14 @@ public final class BMDRenderers {
                 )
         );
 
-        event.registerEntityRenderer(BMDEntities.SOUL_STAR.get(), context ->
+        EntityRendererRegistry.register(BMDEntities.SOUL_STAR.get(), context ->
                 new ThrownItemRenderer<>(context, 1.0f, true));
 
-        event.registerEntityRenderer(BMDEntities.CHARGED_ENDER_PEARL.get(), ThrownItemRenderer::new);
+        EntityRendererRegistry.register(BMDEntities.CHARGED_ENDER_PEARL.get(), ThrownItemRenderer::new);
 
         Identifier missileTexture = Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "textures/entity/blue_magic_missile.png");
         RenderType magicMissileRenderType = RenderTypes.entityCutout(missileTexture);
-        event.registerEntityRenderer(BMDEntities.MAGIC_MISSILE.get(), context ->
+        EntityRendererRegistry.register(BMDEntities.MAGIC_MISSILE.get(), context ->
                 new SimpleEntityRenderer<>(
                         context,
                         new CompositeRenderer<>(
@@ -139,7 +140,7 @@ public final class BMDRenderers {
                 )
         );
 
-        event.registerEntityRenderer(BMDEntities.GAUNTLET.get(), context -> {
+        EntityRendererRegistry.register(BMDEntities.GAUNTLET.get(), context -> {
             GeoModel<GauntletEntity> modelProvider = new GeoModel<>(
                     entity -> Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "gauntlet"),
                     new GauntletTextureProvider(),
@@ -168,7 +169,7 @@ public final class BMDRenderers {
             );
         });
 
-        event.registerEntityRenderer(BMDEntities.VOID_BLOSSOM.get(), context -> {
+        EntityRendererRegistry.register(BMDEntities.VOID_BLOSSOM.get(), context -> {
             Identifier texture = Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "textures/entity/void_blossom.png");
             GeoModel<VoidBlossomEntity> modelProvider = new GeoModel<>(
                     entity -> Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "void_blossom"),
@@ -192,7 +193,7 @@ public final class BMDRenderers {
             );
         });
 
-        event.registerEntityRenderer(BMDEntities.SPORE_BALL.get(), context -> {
+        EntityRendererRegistry.register(BMDEntities.SPORE_BALL.get(), context -> {
             SporeBallOverlay explosionFlasher = new SporeBallOverlay();
             return new SimpleLivingGeoRenderer<>(
                     context,
@@ -228,7 +229,7 @@ public final class BMDRenderers {
 
         Identifier petalTexture = Identifier.fromNamespaceAndPath(BMDConstants.MOD_ID, "textures/entity/petal_blade.png");
         RenderType petalBladeRenderType = RenderTypes.entityCutout(petalTexture);
-        event.registerEntityRenderer(BMDEntities.PETAL_BLADE.get(), context ->
+        EntityRendererRegistry.register(BMDEntities.PETAL_BLADE.get(), context ->
                 new SimpleEntityRenderer<>(
                         context,
                         new CompositeRenderer<>(

@@ -1,5 +1,6 @@
 package com.cerbon.bosses_of_mass_destruction.client.render;
 
+import com.geckolib.constant.DataTickets;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -39,6 +40,7 @@ public class SimpleEntityRenderer<T extends Entity> extends EntityRenderer<T, En
         super.extractRenderState(entity, state, partialTick);
         state.addGeckolibData(BMDDataTickets.ENTITY, entity);
         state.addGeckolibData(BMDDataTickets.ENTITY_YAW, Mth.lerp(partialTick, entity.yRotO, entity.getYRot()));
+        state.addGeckolibData(DataTickets.PARTIAL_TICK, partialTick);
     }
 
     @Override
@@ -53,7 +55,7 @@ public class SimpleEntityRenderer<T extends Entity> extends EntityRenderer<T, En
         float yaw = state.getOrDefaultGeckolibData(BMDDataTickets.ENTITY_YAW, 0.0f);
         if (entity != null) {
             poseStack.pushPose();
-            renderer.render(entity, yaw, state.partialTick, poseStack, submitNodeCollector, state.lightCoords, camera);
+            renderer.render(entity, yaw, state.getPartialTick(), poseStack, submitNodeCollector, state.lightCoords, camera);
             poseStack.popPose();
         }
         super.submit(state, poseStack, submitNodeCollector, camera);

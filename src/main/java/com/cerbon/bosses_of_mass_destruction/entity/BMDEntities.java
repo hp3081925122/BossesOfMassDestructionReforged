@@ -19,7 +19,6 @@ import com.cerbon.bosses_of_mass_destruction.util.BMDConstants;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.neoforged.bus.api.IEventBus;
 
 public class BMDEntities {
     public static final BMDConfig mobConfig = BMDConfig.INSTANCE;
@@ -104,7 +103,7 @@ public class BMDEntities {
 
     public static final LichKillCounter killCounter = new LichKillCounter(BMDConfig.INSTANCE.lichConfig.summonMechanic);
 
-    public static void register(IEventBus eventBus) {
-        ENTITY_TYPES.register(eventBus);
+    public static void register() {
+        ENTITY_TYPES.register();
     }
 }

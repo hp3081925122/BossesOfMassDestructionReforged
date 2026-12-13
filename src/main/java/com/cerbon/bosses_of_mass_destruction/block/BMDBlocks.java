@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.IEventBus;
 
 public class BMDBlocks {
     public static final ResourcefulRegistry<Block> BLOCKS = ResourcefulRegistries.create(BuiltInRegistries.BLOCK, BMDConstants.MOD_ID);
@@ -53,7 +52,7 @@ public class BMDBlocks {
     public static final RegistryEntry<Block> VOID_LILY_BLOCK = BLOCKS.registerWithKey("void_lily", key ->
             new VoidLilyBlock(BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.GRASS).lightLevel(value -> 8).setId(key)));
 
-    public static void register(IEventBus eventBus) {
-        BLOCKS.register(eventBus);
+    public static void register() {
+        BLOCKS.register();
     }
 }

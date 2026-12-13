@@ -10,19 +10,20 @@ import com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.static_uti
 import com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.static_utilities.Vec3Colors;
 import com.cerbon.bosses_of_mass_destruction.particle.BMDParticles;
 import com.cerbon.bosses_of_mass_destruction.projectile.SporeBallProjectile;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 public final class BMDParticleProviders {
     private BMDParticleProviders() {
     }
 
-    public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(BMDParticles.DISAPPEARING_SWIRL.get(),
+    public static void register() {
+        ParticleProviderRegistry registry = ParticleProviderRegistry.getInstance();
+        registry.register(BMDParticles.DISAPPEARING_SWIRL.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, true, true)));
 
-        event.registerSpriteSet(BMDParticles.SOUL_FLAME.get(),
+        registry.register(BMDParticles.SOUL_FLAME.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, true, true);
@@ -31,7 +32,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.MAGIC_CIRCLE.get(),
+        registry.register(BMDParticles.MAGIC_CIRCLE.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, 40, Geometries::buildBillBoardGeometry, true, true);
@@ -40,7 +41,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.OBSIDILITH_BURST.get(),
+        registry.register(BMDParticles.OBSIDILITH_BURST.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(7, 15), Geometries::buildBillBoardGeometry, true, true);
@@ -50,7 +51,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.ENCHANT.get(),
+        registry.register(BMDParticles.ENCHANT.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(30, 50), Geometries::buildBillBoardGeometry, false, true);
@@ -59,7 +60,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.OBSIDILITH_BURST_INDICATOR.get(),
+        registry.register(BMDParticles.OBSIDILITH_BURST_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, BurstAction.burstDelay + RandomUtils.range(-1, 2), Geometries::buildFlatGeometry, true, true);
@@ -70,7 +71,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.OBSIDILITH_WAVE.get(),
+        registry.register(BMDParticles.OBSIDILITH_WAVE.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(7, 15), Geometries::buildBillBoardGeometry, true, true);
@@ -81,7 +82,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.OBSIDILITH_WAVE_INDICATOR.get(),
+        registry.register(BMDParticles.OBSIDILITH_WAVE_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, WaveAction.waveDelay + RandomUtils.range(-1, 2), Geometries::buildFlatGeometry, true, true);
@@ -92,11 +93,11 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.DOWNSPARKLE.get(),
+        registry.register(BMDParticles.DOWNSPARKLE.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, true, true)));
 
-        event.registerSpriteSet(BMDParticles.OBSIDILITH_SPIKE_INDICATOR.get(),
+        registry.register(BMDParticles.OBSIDILITH_SPIKE_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, WaveAction.waveDelay + RandomUtils.range(-1, 2), Geometries::buildFlatGeometry, true, true);
@@ -107,7 +108,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.OBSIDILITH_SPIKE.get(),
+        registry.register(BMDParticles.OBSIDILITH_SPIKE.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, true, true);
@@ -117,7 +118,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.PILLAR_RUNE.get(),
+        registry.register(BMDParticles.PILLAR_RUNE.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, 10, Geometries::buildBillBoardGeometry, false, true);
@@ -128,7 +129,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.PILLAR_SPAWN_INDICATOR.get(),
+        registry.register(BMDParticles.PILLAR_SPAWN_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, PillarAction.pillarDelay, Geometries::buildBillBoardGeometry, true, true);
@@ -139,7 +140,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.PILLAR_SPAWN_INDICATOR_2.get(),
+        registry.register(BMDParticles.PILLAR_SPAWN_INDICATOR_2.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, PillarAction.pillarDelay, Geometries::buildBillBoardGeometry, false, true);
@@ -150,7 +151,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.OBSIDILITH_ANVIL_INDICATOR.get(),
+        registry.register(BMDParticles.OBSIDILITH_ANVIL_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(25, 27), Geometries::buildFlatGeometry, true, true);
@@ -161,11 +162,11 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.SPARKLES.get(),
+        registry.register(BMDParticles.SPARKLES.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, true, true)));
 
-        event.registerSpriteSet(BMDParticles.GAUNTLET_REVIVE_SPARKLES.get(),
+        registry.register(BMDParticles.GAUNTLET_REVIVE_SPARKLES.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, true, true);
@@ -175,23 +176,23 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.EYE_OPEN.get(),
+        registry.register(BMDParticles.EYE_OPEN.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(60, 70), Geometries::buildBillBoardGeometry, true, true)));
 
-        event.registerSpriteSet(BMDParticles.LINE.get(),
+        registry.register(BMDParticles.LINE.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(20, 30), Geometries::buildBillBoardGeometry, true, true)));
 
-        event.registerSpriteSet(BMDParticles.ROD.get(),
+        registry.register(BMDParticles.ROD.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(8, 10), Geometries::buildBillBoardGeometry, true, true)));
 
-        event.registerSpriteSet(BMDParticles.GROUND_ROD.get(),
+        registry.register(BMDParticles.GROUND_ROD.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(8, 10), Geometries::buildFlatGeometry, true, true)));
 
-        event.registerSpriteSet(BMDParticles.VOID_BLOSSOM_SPIKE_INDICATOR.get(),
+        registry.register(BMDParticles.VOID_BLOSSOM_SPIKE_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, SpikeAction.indicatorDelay + RandomUtils.range(-1, 2), Geometries::buildFlatGeometry, true, true);
@@ -202,7 +203,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.VOID_BLOSSOM_SPIKE_WAVE_INDICATOR.get(),
+        registry.register(BMDParticles.VOID_BLOSSOM_SPIKE_WAVE_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, SpikeWaveAction.indicatorDelay + RandomUtils.range(-1, 2), Geometries::buildFlatGeometry, true, true);
@@ -213,11 +214,11 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.PETAL.get(),
+        registry.register(BMDParticles.PETAL.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, false, true)));
 
-        event.registerSpriteSet(BMDParticles.POLLEN.get(),
+        registry.register(BMDParticles.POLLEN.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, false, true);
@@ -231,7 +232,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.SPORE.get(),
+        registry.register(BMDParticles.SPORE.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(7, 15), Geometries::buildBillBoardGeometry, true, true);
@@ -242,7 +243,7 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.SPORE_INDICATOR.get(),
+        registry.register(BMDParticles.SPORE_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, SporeBallProjectile.explosionDelay + RandomUtils.range(-1, 2), Geometries::buildFlatGeometry, true, true);
@@ -253,11 +254,11 @@ public final class BMDParticleProviders {
                             return particle;
                         }));
 
-        event.registerSpriteSet(BMDParticles.FLUFF.get(),
+        registry.register(BMDParticles.FLUFF.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, true, true)));
 
-        event.registerSpriteSet(BMDParticles.EARTHDIVE_INDICATOR.get(),
+        registry.register(BMDParticles.EARTHDIVE_INDICATOR.get(),
                 spriteSet -> new SimpleParticleProvider(spriteSet,
                         particleContext -> {
                             SimpleParticle particle = new SimpleParticle(particleContext, RandomUtils.range(15, 20), Geometries::buildBillBoardGeometry, true, false);

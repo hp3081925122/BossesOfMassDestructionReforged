@@ -1,19 +1,18 @@
 package com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.static_utilities;
 
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.loading.FMLEnvironment;
+import net.fabricmc.loader.api.FabricLoader;
 
 public class MiscUtils {
     public static String getPlatformName() {
-        return "NeoForge";
+        return "Fabric";
     }
 
     public static boolean isModLoaded(String modId) {
-        return ModList.get().isLoaded(modId);
+        return FabricLoader.getInstance().isModLoaded(modId);
     }
 
     public static boolean isDevelopmentEnvironment() {
-        return !FMLEnvironment.isProduction();
+        return FabricLoader.getInstance().isDevelopmentEnvironment();
     }
 
     public static String getEnvironmentName() {

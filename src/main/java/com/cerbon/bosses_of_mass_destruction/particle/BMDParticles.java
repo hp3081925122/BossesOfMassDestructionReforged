@@ -6,7 +6,6 @@ import com.cerbon.bosses_of_mass_destruction.internal.cerbons_api.api.registry.R
 import com.cerbon.bosses_of_mass_destruction.util.BMDConstants;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.neoforged.bus.api.IEventBus;
 
 public class BMDParticles {
     public static final ResourcefulRegistry<ParticleType<?>> PARTICLE_TYPES = ResourcefulRegistries.create(BuiltInRegistries.PARTICLE_TYPE, BMDConstants.MOD_ID);
@@ -43,7 +42,7 @@ public class BMDParticles {
 
     public static final int FULL_BRIGHT = 15728880;
 
-    public static void register(IEventBus eventBus) {
-        PARTICLE_TYPES.register(eventBus);
+    public static void register() {
+        PARTICLE_TYPES.register();
     }
 }

@@ -16,8 +16,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -147,15 +147,15 @@ public final class BMDClientPacketHandlers {
     }
 
     @SuppressWarnings("unchecked")
-    public static void onRegisterClientPayloads(RegisterClientPayloadHandlersEvent event) {
+    public static void registerClientPayloads() {
         for (Map.Entry<Class<?>, Consumer<?>> item : Network.getClientHandlers().entrySet()) {
-            registerClientEntry(event, (Class<Object>) item.getKey(), (Consumer<Object>) item.getValue());
+            registerClientEntry((Class<Object>) item.getKey(), (Consumer<Object>) item.getValue());
         }
     }
 
-    private static <T> void registerClientEntry(RegisterClientPayloadHandlersEvent event, Class<T> packetClass, Consumer<T> handler) {
+    private static <T> void registerClientEntry(Class<T> packetClass, Consumer<T> handler) {
         Network.Entry<T> entry = Network.getEntry(packetClass);
-        event.register(entry.wrapperType(), (payload, ctx) -> {
+        ClientPlayNetworking.registerGlobalReceiver(entry.wrapperType(), (payload, ctx) -> {
             try {
                 handler.accept(payload.packet());
             } catch (Throwable t) {
